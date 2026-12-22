@@ -12,18 +12,26 @@ ONBEKEND = "Dat weet ik niet. Een medewerker helpt u verder."
 LEEG = "Ik heb geen vraag ontvangen. Typ uw vraag en probeer het opnieuw."
 TE_LANG = "Uw vraag is te lang. Probeer het korter te vragen (maximaal 500 tekens)."
 
-# LET OP: alle antwoorden zijn verzonnen voor onderwijsdoeleinden.
+# LET OP: dit is een onderwijsproject. De antwoorden zijn verzonnen en verwijzen alleen
+# naar de publieke pagina's van swm.sr. Ze zijn geen uitspraak van SWM zelf.
 ANTWOORDEN = {
     "storing": "Er kan een storing zijn in uw buurt. Controleer eerst of uw buren ook geen water hebben. "
-               "Heeft u na een uur nog steeds geen water, bel dan de storingsdienst van SWM.",
-    "rekening": "U kunt uw waterrekening bekijken en betalen via de website of bij een betaalloket van SWM. "
-                "Denkt u dat het bedrag niet klopt? Dien dan een bezwaar in via het contactformulier.",
-    "meterstand": "U geeft uw meterstand door via het formulier op de website. "
-                  "Lees de zwarte cijfers van uw watermeter af en vul ze in.",
-    "verhuizing": "Gaat u verhuizen? Meld dit minimaal twee weken van tevoren via de website, "
-                  "zodat wij uw oude aansluiting kunnen afsluiten en de nieuwe op naam kunnen zetten.",
-    "nieuwe_aansluiting": "Een nieuwe aansluiting vraagt u aan met het aanvraagformulier op de website. "
-                          "U heeft een geldig identiteitsbewijs en een bewijs van eigendom of huur nodig.",
+               "Geef de storing daarna door via de website of bel 129.",
+    "rekening": "U kunt uw rekening opvragen via Mijn SWM. Betalen kan online, bijvoorbeeld met Uni5Pay+, "
+                "Mopé of internet- en mobiel bankieren.",
+    "meterstand": "U geeft uw meterstand door via het formulier Meterstanden doorgeven op de website.",
+    "verhuizing": "Gaat u verhuizen? Neemt u een woning over, geef dan een overschrijving door. "
+                  "Stopt u met uw aansluiting, geef dan een opzegging door.",
+    "nieuwe_aansluiting": "Een nieuwe aansluiting vraagt u aan via Aansluiting aanvragen op de website.",
+}
+
+LINKS = {
+    "storing": {"url": "https://swm.sr/e-diensten/storing-doorgeven/", "label": "Storing doorgeven"},
+    "rekening": {"url": "https://swm.sr/mijn-swm", "label": "Mijn SWM"},
+    "meterstand": {"url": "https://swm.sr/e-diensten/meterstanden-doorgeven/", "label": "Meterstanden doorgeven"},
+    "verhuizing": {"url": "https://swm.sr/e-diensten/overschrijving-doorgeven/", "label": "Overschrijving doorgeven"},
+    "nieuwe_aansluiting": {"url": "https://swm.sr/e-diensten/aansluiting-aanvragen/", "label": "Aansluiting aanvragen"},
+    "onbekend": {"url": "https://swm.sr/contact", "label": "Contact met SWM"},
 }
 
 
@@ -40,15 +48,25 @@ def voorspel(vraag: str):
     return model.classes_[i], float(kansen[i])
 
 
-def antwoord_op(vraag) -> str:
+def _beantwoord(vraag):
     if not isinstance(vraag, str) or not vraag.strip():
-        return LEEG
+        return LEEG, None
     if len(vraag) > MAX_LENGTE:
-        return TE_LANG
+        return TE_LANG, None
     intent, kans = voorspel(vraag.strip())
     if kans < DREMPEL:
-        return ONBEKEND
-    return ANTWOORDEN[intent]
+        return ONBEKEND, "onbekend"
+    return ANTWOORDEN[intent], intent
+
+
+def antwoord_op(vraag) -> str:
+    return _beantwoord(vraag)[0]
+
+
+def antwoord_met_link(vraag) -> dict:
+    """Voor de website: antwoord plus een link naar de juiste pagina op swm.sr."""
+    tekst, intent = _beantwoord(vraag)
+    return {"antwoord": tekst, "link": LINKS.get(intent)}
 
 
 def main():

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWM Chatbot</title>
+<style>
+  :root { --blauw:#0b5c8e; --donker:#083f63; --licht:#e8f3fa; --tekst:#1c2b36; --grijs:#f4f6f8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; color:var(--tekst); background:var(--grijs); }
+  .balk { background:var(--donker); color:#fff; font-size:.85rem; padding:6px 16px; text-align:right; }
+  .balk a { color:#fff; margin-left:14px; }
+  header { background:var(--blauw); color:#fff; padding:14px 16px; display:flex; flex-wrap:wrap;
+           align-items:center; justify-content:space-between; gap:8px; }
+  header strong { font-size:1.4rem; letter-spacing:1px; }
+  nav a { color:#fff; text-decoration:none; margin-left:16px; font-size:.95rem; }
+  nav a:hover { text-decoration:underline; }
+  .hero { background:linear-gradient(135deg,var(--blauw),#2a8fc9); color:#fff; text-align:center; padding:28px 16px; }
+  .hero h1 { margin:0 0 6px; font-size:1.5rem; }
+  .hero p { margin:0; opacity:.95; }
+  main { max-width:680px; margin:-18px auto 16px; padding:0 12px; }
+  #chat { background:#fff; border-radius:12px; padding:16px; height:46vh; overflow-y:auto;
+          display:flex; flex-direction:column; gap:10px; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .bericht { max-width:85%; padding:10px 14px; border-radius:14px; line-height:1.4; white-space:pre-wrap; }
+  .bot { background:var(--licht); align-self:flex-start; }
+  .gebruiker { background:var(--blauw); color:#fff; align-self:flex-end; }
+  .bot a { display:inline-block; margin-top:8px; background:var(--blauw); color:#fff; text-decoration:none;
+           padding:6px 12px; border-radius:8px; font-size:.9rem; }
+  #tips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  #tips button { background:#fff; border:1px solid var(--blauw); color:var(--blauw); border-radius:16px;
+                 padding:6px 12px; cursor:pointer; font-size:.9rem; }
+  form { display:flex; gap:8px; }
+  input { flex:1; padding:12px; border:1px solid #b9c4cc; border-radius:10px; font-size:1rem; }
+  form button { padding:12px 18px; border:0; border-radius:10px; background:var(--blauw); color:#fff; font-size:1rem; cursor:pointer; }
+  footer { background:var(--donker); color:#dbe9f3; text-align:center; font-size:.85rem; padding:18px 12px; margin-top:24px; }
+  footer p { margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="balk">Bel 129 <a href="https://swm.sr/contact" target="_blank" rel="noopener">Contact</a></div>
+<header>
+  <strong>SWM</strong>
+  <nav>
+    <a href="https://swm.sr/e-diensten/" target="_blank" rel="noopener">E-Diensten</a>
+    <a href="https://swm.sr/betalen/" target="_blank" rel="noopener">Betalen</a>
+    <a href="https://swm.sr/storing-onderhoud/" target="_blank" rel="noopener">Storing &amp; onderhoud</a>
+    <a href="https://swm.sr/klantenservice/" target="_blank" rel="noopener">Klantenservice</a>
+  </nav>
+</header>
+<section class="hero">
+  <h1>Digitale baliemedewerker</h1>
+  <p>Stel uw vraag over storing, rekening, meterstand, verhuizing of een nieuwe aansluiting</p>
+</section>
+<main>
+  <div id="chat" aria-live="polite"></div>
+  <div id="tips"></div>
+  <form id="formulier">
+    <input id="invoer" type="text" maxlength="500" autocomplete="off" placeholder="Typ uw vraag..." aria-label="Uw vraag">
+    <button type="submit">Verstuur</button>
+  </form>
+</main>
+<footer>
+  <p>Onderwijsproject (UNASAT). Dit is niet de echte chatbot van SWM en de antwoorden zijn verzonnen.</p>
+  <p>Meer informatie vindt u op <a href="https://swm.sr/" style="color:#fff" target="_blank" rel="noopener">swm.sr</a></p>
+</footer>
+<script>
+  const chat = document.getElementById("chat");
+  const invoer = document.getElementById("invoer");
+
+  function toon(tekst, wie, link) {
+    const div = document.createElement("div");
+    div.className = "bericht " + wie;
+    div.textContent = tekst;            // textContent, nooit innerHTML: voorkomt XSS
+    voegLinkToe(div, link);
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    return div;
+  }
+
+  function voegLinkToe(div, link) {
+    // Alleen links naar swm.sr, zodat er nooit een vreemde of javascript:-link in komt.
+    if (!link || typeof link.url !== "string" || !link.url.startsWith("https://swm.sr/")) return;
+    div.appendChild(document.createElement("br"));
+    const a = document.createElement("a");
+    a.href = link.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = link.label + " \u2192";
+    div.appendChild(a);
+  }
+
+  async function stuur(vraag) {
+    toon(vraag, "gebruiker");
+    const wacht = toon("...", "bot");
+    try {
+      const r = await fetch("/api/vraag", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ vraag })
+      });
+      const data = await r.json();
+      wacht.textContent = data.antwoord || "Er ging iets mis. Probeer het later opnieuw.";
+      voegLinkToe(wacht, data.link);
+    } catch (e) {
+      wacht.textContent = "Ik kan de server niet bereiken. Probeer het later opnieuw.";
+    }
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  document.getElementById("formulier").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const vraag = invoer.value;
+    invoer.value = "";
+    stuur(vraag);
+  });
+
+  ["Er komt geen water uit mijn kraan", "Hoe geef ik mijn meterstand door?",
+   "Waar zie ik mijn rekening?", "Ik ga verhuizen", "Ik wil een nieuwe aansluiting"
+  ].forEach((tekst) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = tekst;
+    b.onclick = () => stuur(tekst);
+    document.getElementById("tips").appendChild(b);
+  });
+
+  toon("Goedendag! Ik ben de digitale baliemedewerker van SWM. Waarmee kan ik u helpen?", "bot");
+</script>
+</body>
+</html>
