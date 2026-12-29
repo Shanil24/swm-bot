@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+@theme {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --color-swm-950: #04203b;
+  --color-swm-900: #06305a;
+  --color-swm-800: #07457f;
+  --color-swm-700: #055796;
+  --color-swm-600: #0066b0;
+  --color-swm-200: #b5dcf6;
+  --color-swm-100: #d8ecfb;
+  --color-swm-50: #eff8fe;
+  --color-aqua-700: #0a6f79;
+  --color-aqua-500: #0e9aa7;
+  --color-aqua-300: #74e0e2;
+  --color-inkt: #0c2740;
+  --color-inkt-zacht: #48627a;
+  --shadow-water-diep: 0 30px 60px -18px rgb(4 50 95 / 0.45), 0 8px 20px -8px rgb(4 50 95 / 0.25);
+  --inset-shadow-foto: inset 0 0 36px rgb(4 32 59 / 0.35);
+  --shadow-water: 0 24px 60px -24px rgb(4 50 95 / 0.35);
+  --animate-golf: golf 16s linear infinite;
+  --animate-golf-traag: golf 26s linear infinite reverse;
+  --animate-kring: kring 5s ease-out infinite;
+
+  @keyframes golf {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes kring {
+    from { transform: scale(0.2); opacity: 0.7; }
+    to { transform: scale(1); opacity: 0; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+  body { @apply bg-white font-sans text-inkt antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  section[id] { scroll-margin-top: 5rem; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-aqua-500); outline-offset: 3px; }
+  .donker :focus-visible { outline-color: var(--color-aqua-300); }
+}
+
+@utility knop {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-bold transition duration-300;
+}
+@utility kader {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+/* Water rond de foto. Alles heeft dezelfde cyclus van 5 s, zodat de rimpels steeds na de druppel komen.
+   Alleen transform en opacity bewegen. Zonder animatie blijven druppel en rimpels onzichtbaar. */
+.waterring {
+  --cyclus: 5s;
+  --inslag: 1.1s; /* 22% van de cyclus: het moment waarop de druppel de rand raakt */
+}
+.waterring .waterrand { animation: ademen 6s ease-in-out infinite alternate; }
+.waterring .waterlicht { opacity: 0.45; animation: licht 4s ease-in-out infinite alternate; }
+.waterring .rimpel {
+  position: absolute;
+  inset: -1rem;
+  border: 2px solid var(--color-aqua-300);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: rimpel var(--cyclus) ease-in-out var(--inslag) infinite;
+}
+.waterring .rimpel:nth-of-type(3) { animation-delay: calc(var(--inslag) + 0.9s); border-color: var(--color-swm-200); }
+.waterring .rimpel:nth-of-type(4) { animation-delay: calc(var(--inslag) + 1.8s); border-width: 1px; }
+.waterring .druppel {
+  position: absolute;
+  top: calc(-1rem - 22px);
+  left: calc(50% - 8px);
+  width: 16px;
+  opacity: 0;
+  animation: druppel var(--cyclus) infinite;
+}
+.waterring .inslag {
+  position: absolute;
+  top: calc(-1rem - 10px);
+  left: calc(50% - 45px);
+  width: 90px;
+  height: 26px;
+  border: 2px solid var(--color-aqua-500);
+  border-radius: 50%;
+  opacity: 0;
+  animation: inslag var(--cyclus) ease-out infinite;
+}
+@keyframes ademen {
+  from { transform: scale(1); }
+  to { transform: scale(1.012); }
+}
+@keyframes licht {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+@keyframes rimpel {
+  0% { transform: scale(1); opacity: 0; }
+  12% { opacity: 0.55; }
+  80%, 100% { transform: scale(1.16); opacity: 0; }
+}
+@keyframes druppel {
+  0% { transform: translateY(-58px) scale(0.6); opacity: 0; animation-timing-function: ease-out; }
+  9% { transform: translateY(-54px) scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  22% { transform: translateY(0) scale(1); opacity: 1; }
+  24%, 100% { transform: translateY(5px) scale(1.2, 0.3); opacity: 0; }
+}
+@keyframes inslag {
+  0%, 21% { transform: scale(0.1); opacity: 0; }
+  23% { transform: scale(0.2); opacity: 0.9; }
+  55%, 100% { transform: scale(1); opacity: 0; }
+}
+
+/* Glazen druppel in de contactkaart, gekoppeld aan het scrollen. De kaart zelf is de tijdlijn: door
+   overflow: hidden zou view() op de druppel naar de kaart kijken in plaats van naar de pagina. */
+.ctakaart { view-timeline: --cta; }
+.glasdruppel {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: 13rem;
+  opacity: 0.4;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, #000 45%, transparent 95%);
+}
+.glasdruppel .val,
+.glasdruppel .spat {
+  position: absolute;
+  /* Zonder scroll-driven animations: stilstaande animatie van 1 s, --val bepaalt het moment. */
+  animation: glasval 1s linear calc(var(--val, 0) * -1s) both paused;
+}
+.glasdruppel .val { inset: 0; transform: translateY(38%); }
+.glasdruppel .vorm {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 2.75rem);
+  width: 5.5rem;
+  height: 5.5rem;
+  rotate: 45deg;
+  border-radius: 4% 50% 50% 50%;
+  background:
+    radial-gradient(circle at 68% 42%, rgb(255 255 255 / 0.95) 0 5%, transparent 13%),
+    radial-gradient(circle at 60% 60%, transparent 35%, rgb(181 220 246 / 0.55) 72%, rgb(255 255 255 / 0.7));
+  box-shadow: inset 0 0 14px rgb(255 255 255 / 0.55), inset -10px -10px 22px rgb(116 224 226 / 0.45);
+  backdrop-filter: blur(2px);
+}
+.glasdruppel .spat {
+  bottom: 0.4rem;
+  left: calc(50% - 3.5rem);
+  width: 7rem;
+  height: 1.4rem;
+  border: 2px solid var(--color-aqua-300);
+  border-radius: 50%;
+  opacity: 0;
+  animation-name: glasspat;
+}
+@supports (animation-timeline: view()) {
+  .glasdruppel .val,
+  .glasdruppel .spat {
+    animation-delay: 0s;
+    animation-duration: auto;
+    animation-play-state: running;
+    animation-timeline: --cta;
+    animation-range: cover 5% cover 60%;
+  }
+}
+@keyframes glasval {
+  from { transform: translateY(-45%); opacity: 0; animation-timing-function: ease-out; }
+  25% { opacity: 1; }
+  80% { transform: translateY(50%); opacity: 1; }
+  to { transform: translateY(56%); opacity: 0.6; }
+}
+@keyframes glasspat {
+  0%, 70% { transform: scale(0.2); opacity: 0; }
+  80% { opacity: 1; }
+  to { transform: scale(1.25); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
