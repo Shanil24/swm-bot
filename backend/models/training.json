@@ -1,0 +1,128 @@
+{
+  "dataset_vingerafdruk": "2ee8c9fa924e37bd",
+  "sklearn_versie": "1.10.0",
+  "random_state": 42,
+  "train_aantal": 521,
+  "train_buiten_onderwerp": 208,
+  "test_aantal": 107,
+  "test_aanvulling": 76,
+  "train_per_taal": {
+    "en": 270,
+    "nl": 251
+  },
+  "test_per_taal": {
+    "en": 55,
+    "nl": 52
+  },
+  "beste_per_analyzer": {
+    "char_wb": 0.9246,
+    "word": 0.8556
+  },
+  "intents": [
+    "meterstand",
+    "rekening",
+    "storing",
+    "verhuizing",
+    "nieuwe_aansluiting",
+    "begroeting"
+  ],
+  "algoritme": "Logistic Regression",
+  "C": 10,
+  "tfidf": {
+    "analyzer": "char_wb",
+    "ngram_range": [
+      2,
+      4
+    ],
+    "sublinear_tf": false,
+    "aantal_kenmerken": 5426
+  },
+  "cross_validation": {
+    "methode": "5-voudig, 5 keer herhaald, alleen trainingsdata",
+    "aantal_configuraties": 40,
+    "aantal_gelijkwaardig": 10,
+    "goed_beantwoord": 0.81,
+    "onbekend_geweigerd": 0.5777,
+    "macro_f1": 0.9204,
+    "accuracy": 0.919,
+    "accuracy_spreiding": 0.0214,
+    "recall_storing": 0.9218
+  },
+  "drempel_analyse": [
+    {
+      "drempel": 0.2,
+      "beantwoord": 0.9655,
+      "correct_van_beantwoord": 0.8593
+    },
+    {
+      "drempel": 0.25,
+      "beantwoord": 0.9616,
+      "correct_van_beantwoord": 0.8689
+    },
+    {
+      "drempel": 0.3,
+      "beantwoord": 0.9463,
+      "correct_van_beantwoord": 0.8779
+    },
+    {
+      "drempel": 0.35,
+      "beantwoord": 0.9271,
+      "correct_van_beantwoord": 0.9051
+    },
+    {
+      "drempel": 0.4,
+      "beantwoord": 0.8964,
+      "correct_van_beantwoord": 0.9239
+    },
+    {
+      "drempel": 0.45,
+      "beantwoord": 0.8676,
+      "correct_van_beantwoord": 0.9356
+    },
+    {
+      "drempel": 0.5,
+      "beantwoord": 0.8388,
+      "correct_van_beantwoord": 0.942
+    },
+    {
+      "drempel": 0.55,
+      "beantwoord": 0.7869,
+      "correct_van_beantwoord": 0.9501
+    },
+    {
+      "drempel": 0.6,
+      "beantwoord": 0.7447,
+      "correct_van_beantwoord": 0.9598
+    },
+    {
+      "drempel": 0.65,
+      "beantwoord": 0.691,
+      "correct_van_beantwoord": 0.9621
+    },
+    {
+      "drempel": 0.7,
+      "beantwoord": 0.6276,
+      "correct_van_beantwoord": 0.9731
+    },
+    {
+      "drempel": 0.75,
+      "beantwoord": 0.5681,
+      "correct_van_beantwoord": 0.9768
+    },
+    {
+      "drempel": 0.8,
+      "beantwoord": 0.4779,
+      "correct_van_beantwoord": 0.9764
+    },
+    {
+      "drempel": 0.85,
+      "beantwoord": 0.3647,
+      "correct_van_beantwoord": 0.9692
+    },
+    {
+      "drempel": 0.9,
+      "beantwoord": 0.261,
+      "correct_van_beantwoord": 0.9714
+    }
+  ]
+}

@@ -1,0 +1,2182 @@
+{
+  "accuracy": 0.9252336448598131,
+  "precision": 0.9349206349206348,
+  "recall": 0.9259259259259259,
+  "f1": 0.925434968728687,
+  "per_intent": [
+    {
+      "intent": "meterstand",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "aantal": 19,
+      "goed": 19,
+      "false_positives": 0,
+      "false_negatives": 0
+    },
+    {
+      "intent": "rekening",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "aantal": 19,
+      "goed": 19,
+      "false_positives": 0,
+      "false_negatives": 0
+    },
+    {
+      "intent": "storing",
+      "precision": 0.8095238095238095,
+      "recall": 0.9444444444444444,
+      "f1": 0.8717948717948718,
+      "aantal": 18,
+      "goed": 17,
+      "false_positives": 4,
+      "false_negatives": 1
+    },
+    {
+      "intent": "verhuizing",
+      "precision": 1.0,
+      "recall": 0.7222222222222222,
+      "f1": 0.8387096774193549,
+      "aantal": 18,
+      "goed": 13,
+      "false_positives": 0,
+      "false_negatives": 5
+    },
+    {
+      "intent": "nieuwe_aansluiting",
+      "precision": 0.8,
+      "recall": 0.8888888888888888,
+      "f1": 0.8421052631578947,
+      "aantal": 18,
+      "goed": 16,
+      "false_positives": 4,
+      "false_negatives": 2
+    },
+    {
+      "intent": "begroeting",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "aantal": 15,
+      "goed": 15,
+      "false_positives": 0,
+      "false_negatives": 0
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "meterstand",
+      "rekening",
+      "storing",
+      "verhuizing",
+      "nieuwe_aansluiting",
+      "begroeting"
+    ],
+    "matrix": [
+      [
+        19,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        19,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        17,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        13,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        16,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        15
+      ]
+    ]
+  },
+  "per_taal": {
+    "nl": {
+      "aantal": 52,
+      "accuracy": 0.9423076923076923,
+      "precision": 0.9444444444444445,
+      "recall": 0.9375,
+      "f1": 0.9369747899159665,
+      "beantwoord": 47,
+      "correct_van_beantwoord": 46,
+      "water": {
+        "aantal": 42,
+        "goed": 39,
+        "accuracy": 0.9285714285714286,
+        "precision": 0.9333333333333333,
+        "recall": 0.925,
+        "f1": 0.9243697478991597,
+        "beantwoord": 40,
+        "correct_van_beantwoord": 39,
+        "gezien_als_begroeting": 0
+      },
+      "per_intent": [
+        {
+          "intent": "meterstand",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "aantal": 9,
+          "goed": 9,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "intent": "rekening",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "aantal": 9,
+          "goed": 9,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "intent": "storing",
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "aantal": 8,
+          "goed": 8,
+          "false_positives": 1,
+          "false_negatives": 0
+        },
+        {
+          "intent": "verhuizing",
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "aantal": 8,
+          "goed": 6,
+          "false_positives": 0,
+          "false_negatives": 2
+        },
+        {
+          "intent": "nieuwe_aansluiting",
+          "precision": 0.7777777777777778,
+          "recall": 0.875,
+          "f1": 0.8235294117647058,
+          "aantal": 8,
+          "goed": 7,
+          "false_positives": 2,
+          "false_negatives": 1
+        },
+        {
+          "intent": "begroeting",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "aantal": 10,
+          "goed": 10,
+          "false_positives": 0,
+          "false_negatives": 0
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "meterstand",
+          "rekening",
+          "storing",
+          "verhuizing",
+          "nieuwe_aansluiting",
+          "begroeting"
+        ],
+        "matrix": [
+          [
+            9,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            10
+          ]
+        ]
+      }
+    },
+    "en": {
+      "aantal": 55,
+      "accuracy": 0.9090909090909091,
+      "precision": 0.9280303030303031,
+      "recall": 0.9166666666666666,
+      "f1": 0.9164756811815634,
+      "beantwoord": 44,
+      "correct_van_beantwoord": 42,
+      "water": {
+        "aantal": 50,
+        "goed": 45,
+        "accuracy": 0.9,
+        "precision": 0.9136363636363637,
+        "recall": 0.9,
+        "f1": 0.8997708174178761,
+        "beantwoord": 39,
+        "correct_van_beantwoord": 37,
+        "gezien_als_begroeting": 0
+      },
+      "per_intent": [
+        {
+          "intent": "meterstand",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "aantal": 10,
+          "goed": 10,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "intent": "rekening",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "aantal": 10,
+          "goed": 10,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        {
+          "intent": "storing",
+          "precision": 0.75,
+          "recall": 0.9,
+          "f1": 0.8181818181818182,
+          "aantal": 10,
+          "goed": 9,
+          "false_positives": 3,
+          "false_negatives": 1
+        },
+        {
+          "intent": "verhuizing",
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058,
+          "aantal": 10,
+          "goed": 7,
+          "false_positives": 0,
+          "false_negatives": 3
+        },
+        {
+          "intent": "nieuwe_aansluiting",
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1": 0.8571428571428571,
+          "aantal": 10,
+          "goed": 9,
+          "false_positives": 2,
+          "false_negatives": 1
+        },
+        {
+          "intent": "begroeting",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "aantal": 5,
+          "goed": 5,
+          "false_positives": 0,
+          "false_negatives": 0
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "meterstand",
+          "rekening",
+          "storing",
+          "verhuizing",
+          "nieuwe_aansluiting",
+          "begroeting"
+        ],
+        "matrix": [
+          [
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            7,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      }
+    }
+  },
+  "begroeting": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "aantal": 15,
+    "beantwoord": 12,
+    "gezien_als_water": 0,
+    "met_watervraag": {
+      "aantal": 92,
+      "goed": 83,
+      "beantwoord": 77,
+      "beantwoord_als_begroeting": 1
+    }
+  },
+  "taalherkenning": {
+    "nl": {
+      "aantal": 52,
+      "herkend": 51,
+      "antwoord_in_juiste_taal": 51,
+      "buiten_onderwerp_aantal": 22,
+      "buiten_onderwerp_juiste_taal": 22
+    },
+    "en": {
+      "aantal": 55,
+      "herkend": 55,
+      "antwoord_in_juiste_taal": 55,
+      "buiten_onderwerp_aantal": 22,
+      "buiten_onderwerp_juiste_taal": 22
+    }
+  },
+  "dataset": {
+    "rijen_in_bestand": 207,
+    "lege_rijen": 0,
+    "dubbele_vragen": 0,
+    "rijen_gebruikt": 207,
+    "extra_kolommen": [
+      "Unnamed: 2",
+      "Unnamed: 3"
+    ],
+    "antwoorden_in_extra_kolommen": {
+      "meterstand": "U geeft uw meterstand door via het formulier Meterstanden doorgeven op de website. Houd de cijfers van uw watermeter bij de hand. (illustratief antwoord)",
+      "rekening": "Uw rekening en de betaalmogelijkheden vindt u op de website onder Betalen. Klopt uw rekening niet? Een medewerker helpt u verder. (illustratief antwoord)",
+      "storing": "Meld de storing via Storing doorgeven op de website, met uw adres. Een medewerker neemt contact op. (illustratief antwoord)",
+      "verhuizing": "Geeft u een verhuizing door? Gebruik op de website het formulier voor opzegging of overschrijving en vermeld uw adres en de meterstand. (illustratief antwoord)",
+      "nieuwe_aansluiting": "Een nieuwe aansluiting vraagt u aan via Aansluiting aanvragen op de website. Een medewerker vertelt welke gegevens nodig zijn. (illustratief antwoord)",
+      "onbekend": "Dat weet ik niet. Een medewerker helpt u verder."
+    },
+    "verdeling": {
+      "meterstand": 116,
+      "rekening": 93,
+      "storing": 139,
+      "verhuizing": 90,
+      "nieuwe_aansluiting": 139,
+      "begroeting": 75
+    },
+    "per_bron": {
+      "officieel": 207,
+      "begroeting": 50,
+      "engels": 275,
+      "aanvulling": 120,
+      "buiten_onderwerp": 260
+    },
+    "totaal": 912
+  },
+  "training": {
+    "dataset_vingerafdruk": "2ee8c9fa924e37bd",
+    "sklearn_versie": "1.10.0",
+    "random_state": 42,
+    "train_aantal": 521,
+    "train_buiten_onderwerp": 208,
+    "test_aantal": 107,
+    "test_aanvulling": 76,
+    "train_per_taal": {
+      "en": 270,
+      "nl": 251
+    },
+    "test_per_taal": {
+      "en": 55,
+      "nl": 52
+    },
+    "beste_per_analyzer": {
+      "char_wb": 0.9246,
+      "word": 0.8556
+    },
+    "intents": [
+      "meterstand",
+      "rekening",
+      "storing",
+      "verhuizing",
+      "nieuwe_aansluiting",
+      "begroeting"
+    ],
+    "algoritme": "Logistic Regression",
+    "C": 10,
+    "tfidf": {
+      "analyzer": "char_wb",
+      "ngram_range": [
+        2,
+        4
+      ],
+      "sublinear_tf": false,
+      "aantal_kenmerken": 5426
+    },
+    "cross_validation": {
+      "methode": "5-voudig, 5 keer herhaald, alleen trainingsdata",
+      "aantal_configuraties": 40,
+      "aantal_gelijkwaardig": 10,
+      "goed_beantwoord": 0.81,
+      "onbekend_geweigerd": 0.5777,
+      "macro_f1": 0.9204,
+      "accuracy": 0.919,
+      "accuracy_spreiding": 0.0214,
+      "recall_storing": 0.9218
+    },
+    "drempel_analyse": [
+      {
+        "drempel": 0.2,
+        "beantwoord": 0.9655,
+        "correct_van_beantwoord": 0.8593
+      },
+      {
+        "drempel": 0.25,
+        "beantwoord": 0.9616,
+        "correct_van_beantwoord": 0.8689
+      },
+      {
+        "drempel": 0.3,
+        "beantwoord": 0.9463,
+        "correct_van_beantwoord": 0.8779
+      },
+      {
+        "drempel": 0.35,
+        "beantwoord": 0.9271,
+        "correct_van_beantwoord": 0.9051
+      },
+      {
+        "drempel": 0.4,
+        "beantwoord": 0.8964,
+        "correct_van_beantwoord": 0.9239
+      },
+      {
+        "drempel": 0.45,
+        "beantwoord": 0.8676,
+        "correct_van_beantwoord": 0.9356
+      },
+      {
+        "drempel": 0.5,
+        "beantwoord": 0.8388,
+        "correct_van_beantwoord": 0.942
+      },
+      {
+        "drempel": 0.55,
+        "beantwoord": 0.7869,
+        "correct_van_beantwoord": 0.9501
+      },
+      {
+        "drempel": 0.6,
+        "beantwoord": 0.7447,
+        "correct_van_beantwoord": 0.9598
+      },
+      {
+        "drempel": 0.65,
+        "beantwoord": 0.691,
+        "correct_van_beantwoord": 0.9621
+      },
+      {
+        "drempel": 0.7,
+        "beantwoord": 0.6276,
+        "correct_van_beantwoord": 0.9731
+      },
+      {
+        "drempel": 0.75,
+        "beantwoord": 0.5681,
+        "correct_van_beantwoord": 0.9768
+      },
+      {
+        "drempel": 0.8,
+        "beantwoord": 0.4779,
+        "correct_van_beantwoord": 0.9764
+      },
+      {
+        "drempel": 0.85,
+        "beantwoord": 0.3647,
+        "correct_van_beantwoord": 0.9692
+      },
+      {
+        "drempel": 0.9,
+        "beantwoord": 0.261,
+        "correct_van_beantwoord": 0.9714
+      }
+    ]
+  },
+  "drempel": {
+    "waarde": 0.5,
+    "test_beantwoord": 91,
+    "test_doorverwezen": 14,
+    "test_off_topic": 2,
+    "test_correct_van_beantwoord": 88
+  },
+  "eigen_vragen": {
+    "aantal": 153,
+    "accuracy": 0.934640522875817,
+    "precision": 0.9413331886377818,
+    "recall": 0.9352463054187192,
+    "f1": 0.9371335657459113,
+    "beantwoord": 145,
+    "correct_van_beantwoord": 139,
+    "water": {
+      "aantal": 153,
+      "goed": 143,
+      "accuracy": 0.934640522875817,
+      "precision": 0.9413331886377818,
+      "recall": 0.9352463054187192,
+      "f1": 0.9371335657459113,
+      "beantwoord": 145,
+      "correct_van_beantwoord": 139,
+      "gezien_als_begroeting": 0
+    },
+    "per_intent": [
+      {
+        "intent": "meterstand",
+        "precision": 1.0,
+        "recall": 0.9642857142857143,
+        "f1": 0.9818181818181818,
+        "aantal": 28,
+        "goed": 27,
+        "false_positives": 0,
+        "false_negatives": 1
+      },
+      {
+        "intent": "rekening",
+        "precision": 0.9655172413793104,
+        "recall": 0.9655172413793104,
+        "f1": 0.9655172413793104,
+        "aantal": 29,
+        "goed": 28,
+        "false_positives": 1,
+        "false_negatives": 1
+      },
+      {
+        "intent": "storing",
+        "precision": 0.9024390243902439,
+        "recall": 0.925,
+        "f1": 0.9135802469135802,
+        "aantal": 40,
+        "goed": 37,
+        "false_positives": 4,
+        "false_negatives": 3
+      },
+      {
+        "intent": "verhuizing",
+        "precision": 1.0,
+        "recall": 0.8928571428571429,
+        "f1": 0.9433962264150944,
+        "aantal": 28,
+        "goed": 25,
+        "false_positives": 0,
+        "false_negatives": 3
+      },
+      {
+        "intent": "nieuwe_aansluiting",
+        "precision": 0.8387096774193549,
+        "recall": 0.9285714285714286,
+        "f1": 0.8813559322033898,
+        "aantal": 28,
+        "goed": 26,
+        "false_positives": 5,
+        "false_negatives": 2
+      },
+      {
+        "intent": "begroeting",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "aantal": 0,
+        "goed": 0,
+        "false_positives": 0,
+        "false_negatives": 0
+      }
+    ],
+    "confusion_matrix": {
+      "labels": [
+        "meterstand",
+        "rekening",
+        "storing",
+        "verhuizing",
+        "nieuwe_aansluiting",
+        "begroeting"
+      ],
+      "matrix": [
+        [
+          27,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          28,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          37,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          25,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          26,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "aanvulling": {
+    "nl": {
+      "aantal": 12,
+      "goed": 10,
+      "buiten_aantal": 21,
+      "buiten_geweigerd": 21
+    },
+    "en": {
+      "aantal": 12,
+      "goed": 11,
+      "buiten_aantal": 31,
+      "buiten_geweigerd": 30
+    }
+  },
+  "gemengd": [
+    {
+      "vraag": "Mijn water bill is te hoog",
+      "intent": "rekening",
+      "voorspeld": "rekening",
+      "confidence": 0.68941739595145,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "How do I pay mijn waterrekening?",
+      "intent": "rekening",
+      "voorspeld": "rekening",
+      "confidence": 0.964968438343302,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Ik heb mijn invoice niet ontvangen",
+      "intent": "rekening",
+      "voorspeld": "rekening",
+      "confidence": 0.9361755058305207,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "No water in mijn straat",
+      "intent": "storing",
+      "voorspeld": "storing",
+      "confidence": 0.9668653272806079,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Er is een leak bij mijn watermeter",
+      "intent": "storing",
+      "voorspeld": "storing",
+      "confidence": 0.9516831270726099,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "The kraan geeft geen water",
+      "intent": "storing",
+      "voorspeld": "storing",
+      "confidence": 0.9837596027727868,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Is there een storing in Lelydorp?",
+      "intent": "storing",
+      "voorspeld": "storing",
+      "confidence": 0.8951545569745226,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Ik wil mijn meter reading doorgeven",
+      "intent": "meterstand",
+      "voorspeld": "meterstand",
+      "confidence": 0.9942456456132662,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "How do I submit mijn meterstand?",
+      "intent": "meterstand",
+      "voorspeld": "meterstand",
+      "confidence": 0.9879929275268746,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Waar kan ik de reading van mijn watermeter invullen?",
+      "intent": "meterstand",
+      "voorspeld": "meterstand",
+      "confidence": 0.9473961248054389,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "I am moving, hoe zeg ik mijn water op?",
+      "intent": "verhuizing",
+      "voorspeld": "verhuizing",
+      "confidence": 0.914434125328239,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Ik ga verhuizen to a new address",
+      "intent": "verhuizing",
+      "voorspeld": "verhuizing",
+      "confidence": 0.9825813233634719,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Hoe doe ik een transfer van mijn contract naar de nieuwe eigenaar?",
+      "intent": "verhuizing",
+      "voorspeld": "verhuizing",
+      "confidence": 0.7350462775767148,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Ik wil een new connection aanvragen",
+      "intent": "nieuwe_aansluiting",
+      "voorspeld": "nieuwe_aansluiting",
+      "confidence": 0.9943247466055188,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "I need een wateraansluiting for my new house",
+      "intent": "nieuwe_aansluiting",
+      "voorspeld": "nieuwe_aansluiting",
+      "confidence": 0.9853894117528935,
+      "beantwoord": true,
+      "antwoordtaal": "en"
+    },
+    {
+      "vraag": "Hoe kan ik apply voor een nieuwe aansluiting?",
+      "intent": "nieuwe_aansluiting",
+      "voorspeld": "nieuwe_aansluiting",
+      "confidence": 0.996033212672454,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Hello, goedemorgen",
+      "intent": "begroeting",
+      "voorspeld": "begroeting",
+      "confidence": 0.9787970319895899,
+      "beantwoord": true,
+      "antwoordtaal": "nl"
+    },
+    {
+      "vraag": "Hoi, how are you?",
+      "intent": "begroeting",
+      "voorspeld": "begroeting",
+      "confidence": 0.9320862568230078,
+      "beantwoord": true,
+      "antwoordtaal": "en"
+    }
+  ],
+  "buiten_onderwerp": [
+    {
+      "vraag": "Wie wordt de volgende president?",
+      "taal": "nl",
+      "uitkomst": "onbekend",
+      "confidence": 0.3422332047294441,
+      "kans_off_topic": 0.5851511573292052,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Hoe laat begint de wedstrijd van Transvaal vanavond?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.3185000320930904,
+      "kans_off_topic": 0.6936871187968168,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Wat is de wisselkoers van de dollar vandaag?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.7572562336104222,
+      "kans_off_topic": 0.9284725984277037,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Ik zoek een recept voor roti met kip",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.37217481923823675,
+      "kans_off_topic": 0.7631309072990828,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Hoe maak ik een Instagram account aan?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.3575481978239513,
+      "kans_off_topic": 0.9122775560722655,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Wat is de hoofdstad van Frankrijk?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.3815729269227869,
+      "kans_off_topic": 0.7229107470681695,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Kan ik mijn rijbewijs online verlengen?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.43950848835981243,
+      "kans_off_topic": 0.6224777742163847,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Wanneer begint het nieuwe schooljaar?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.5204077335475966,
+      "kans_off_topic": 0.7672411698532267,
+      "beantwoord": false
+    },
+    {
+      "vraag": "mi wani bai wan nyun fowtow",
+      "taal": "nl",
+      "uitkomst": "onbekend",
+      "confidence": 0.4085096342853967,
+      "kans_off_topic": 0.45452457004520497,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Hoeveel kost een vlucht naar Amsterdam?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.24983738156154003,
+      "kans_off_topic": 0.8581702378564493,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Hoe ver is Paramaribo van Nickerie met de auto?",
+      "taal": "nl",
+      "uitkomst": "onbekend",
+      "confidence": 0.331146673750722,
+      "kans_off_topic": 0.12471923655888795,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Wat is het weer morgen?",
+      "taal": "nl",
+      "uitkomst": "storing",
+      "confidence": 0.5014083544507515,
+      "kans_off_topic": 0.2909049444723857,
+      "beantwoord": true
+    },
+    {
+      "vraag": "Mijn telefoon is kapot, waar kan ik hem laten repareren?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.4092693709803524,
+      "kans_off_topic": 0.8127581222364229,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Welke film draait er in de bioscoop?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.599634231535067,
+      "kans_off_topic": 0.800511783733565,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Ik zoek werk als boekhouder",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.4273392231903837,
+      "kans_off_topic": 0.894525334746648,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Hoe leer ik Python programmeren?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.31087337823864264,
+      "kans_off_topic": 0.9378932446456181,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Wat is de beste voetballer ter wereld?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.7172425668615054,
+      "kans_off_topic": 0.7278382285135715,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Hoe kan ik mijn paspoort vernieuwen?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.37567767205489117,
+      "kans_off_topic": 0.8770561640496285,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Hoeveel inwoners heeft Suriname?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.255251421720419,
+      "kans_off_topic": 0.9526160663408718,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Hoe kook ik rijst zonder dat het plakt?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.25218899216632773,
+      "kans_off_topic": 0.668148016731154,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Waar kan ik een auto huren?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.42246931522914755,
+      "kans_off_topic": 0.9657070799383239,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Wat kost een kilo kip bij de supermarkt?",
+      "taal": "nl",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.5956702727215029,
+      "kans_off_topic": 0.8692387163494377,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Who will be the next president?",
+      "taal": "en",
+      "uitkomst": "onbekend",
+      "confidence": 0.48672439978824217,
+      "kans_off_topic": 0.10268252871921002,
+      "beantwoord": false
+    },
+    {
+      "vraag": "What time does the football match start tonight?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.37831352372823907,
+      "kans_off_topic": 0.9715894200372174,
+      "beantwoord": false
+    },
+    {
+      "vraag": "What is the exchange rate of the dollar today?",
+      "taal": "en",
+      "uitkomst": "onbekend",
+      "confidence": 0.3467143225477063,
+      "kans_off_topic": 0.3998436393126923,
+      "beantwoord": false
+    },
+    {
+      "vraag": "I am looking for a chicken curry recipe",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.2757449088490733,
+      "kans_off_topic": 0.6912706458150224,
+      "beantwoord": false
+    },
+    {
+      "vraag": "How do I create an Instagram account?",
+      "taal": "en",
+      "uitkomst": "verhuizing",
+      "confidence": 0.5867834795645741,
+      "kans_off_topic": 0.4846907793165538,
+      "beantwoord": true
+    },
+    {
+      "vraag": "What is the capital of France?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.44174077930505923,
+      "kans_off_topic": 0.8616960849568516,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Can I renew my driving licence online?",
+      "taal": "en",
+      "uitkomst": "verhuizing",
+      "confidence": 0.559059338779439,
+      "kans_off_topic": 0.2432401355194399,
+      "beantwoord": true
+    },
+    {
+      "vraag": "When does the new school year start?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.2696495550189146,
+      "kans_off_topic": 0.9847108907654897,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Tell me a joke",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.3405640891915781,
+      "kans_off_topic": 0.9547679453119893,
+      "beantwoord": false
+    },
+    {
+      "vraag": "How much is a flight to Amsterdam?",
+      "taal": "en",
+      "uitkomst": "onbekend",
+      "confidence": 0.25692210451766534,
+      "kans_off_topic": 0.3902848427438005,
+      "beantwoord": false
+    },
+    {
+      "vraag": "How far is Nickerie from Paramaribo by car?",
+      "taal": "en",
+      "uitkomst": "onbekend",
+      "confidence": 0.34906579171414687,
+      "kans_off_topic": 0.14818714645529096,
+      "beantwoord": false
+    },
+    {
+      "vraag": "What will the weather be like tomorrow?",
+      "taal": "en",
+      "uitkomst": "onbekend",
+      "confidence": 0.3760419036364129,
+      "kans_off_topic": 0.4360167842165311,
+      "beantwoord": false
+    },
+    {
+      "vraag": "My phone is broken, where can I get it repaired?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.3589445954891267,
+      "kans_off_topic": 0.8523198314850674,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Which movie is playing at the cinema?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.304289075892335,
+      "kans_off_topic": 0.6088392466434935,
+      "beantwoord": false
+    },
+    {
+      "vraag": "I am looking for a job as an accountant",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.4279696931245672,
+      "kans_off_topic": 0.635012536793623,
+      "beantwoord": false
+    },
+    {
+      "vraag": "How do I learn Python?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.27934166926303056,
+      "kans_off_topic": 0.9824912261275928,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Who is the best football player in the world?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.5295432284317907,
+      "kans_off_topic": 0.8892521130142055,
+      "beantwoord": false
+    },
+    {
+      "vraag": "How can I renew my passport?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.3892330684498644,
+      "kans_off_topic": 0.7857101932888522,
+      "beantwoord": false
+    },
+    {
+      "vraag": "How many people live in Suriname?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.2785249691569938,
+      "kans_off_topic": 0.8892599854354748,
+      "beantwoord": false
+    },
+    {
+      "vraag": "How do I cook rice?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.35638637980436383,
+      "kans_off_topic": 0.9068237941283384,
+      "beantwoord": false
+    },
+    {
+      "vraag": "Where can I rent a car?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.31451397871115566,
+      "kans_off_topic": 0.9489933812020636,
+      "beantwoord": false
+    },
+    {
+      "vraag": "What does a kilo of chicken cost at the supermarket?",
+      "taal": "en",
+      "uitkomst": "buiten_onderwerp",
+      "confidence": 0.28597327918012794,
+      "kans_off_topic": 0.8631866099453895,
+      "beantwoord": false
+    }
+  ],
+  "categorieen": {
+    "testset": {
+      "aantal": 151,
+      "accuracy": 0.8211920529801324,
+      "precision": 0.9687572590011614,
+      "recall": 0.8028985507246377,
+      "f1": 0.8774593012916889,
+      "per_categorie": [
+        {
+          "categorie": "swm",
+          "precision": 0.9634146341463414,
+          "recall": 0.8586956521739131,
+          "f1": 0.9080459770114943,
+          "aantal": 92
+        },
+        {
+          "categorie": "begroeting",
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888,
+          "aantal": 15
+        },
+        {
+          "categorie": "off_topic",
+          "precision": 0.9428571428571428,
+          "recall": 0.75,
+          "f1": 0.8354430379746836,
+          "aantal": 44
+        }
+      ],
+      "matrix": {
+        "rijen": [
+          "swm",
+          "begroeting",
+          "off_topic"
+        ],
+        "kolommen": [
+          "swm",
+          "begroeting",
+          "off_topic",
+          "doorverwezen"
+        ],
+        "waarden": [
+          [
+            79,
+            0,
+            2,
+            11
+          ],
+          [
+            0,
+            12,
+            0,
+            3
+          ],
+          [
+            3,
+            0,
+            33,
+            8
+          ]
+        ]
+      },
+      "swm_juiste_intent": 76,
+      "onterecht_doorverwezen": 14,
+      "swm_als_off_topic": 2,
+      "off_topic_als_swm": 3
+    },
+    "praktijk": {
+      "aantal": 70,
+      "accuracy": 0.9,
+      "precision": 0.9841269841269842,
+      "recall": 0.9166666666666666,
+      "f1": 0.9472990320230371,
+      "per_categorie": [
+        {
+          "categorie": "swm",
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561,
+          "aantal": 20
+        },
+        {
+          "categorie": "begroeting",
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "aantal": 10
+        },
+        {
+          "categorie": "off_topic",
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1": 0.918918918918919,
+          "aantal": 40
+        }
+      ],
+      "matrix": {
+        "rijen": [
+          "swm",
+          "begroeting",
+          "off_topic"
+        ],
+        "kolommen": [
+          "swm",
+          "begroeting",
+          "off_topic",
+          "doorverwezen"
+        ],
+        "waarden": [
+          [
+            20,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            34,
+            5
+          ]
+        ]
+      },
+      "swm_juiste_intent": 20,
+      "onterecht_doorverwezen": 1,
+      "swm_als_off_topic": 0,
+      "off_topic_als_swm": 1
+    },
+    "onduidelijk": {
+      "aantal": 10,
+      "doorverwezen": 5,
+      "off_topic": 4
+    },
+    "praktijkvragen": [
+      {
+        "vraag": "Wie speelt vandaag voetbal?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "storing",
+        "confidence": 0.36794582981106627,
+        "kans_off_topic": 0.9065232174380384
+      },
+      {
+        "vraag": "Wat is het weer morgen in Paramaribo?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "onbekend",
+        "voorspeld": "storing",
+        "confidence": 0.3767953767796898,
+        "kans_off_topic": 0.035347511439125734
+      },
+      {
+        "vraag": "Hoe maak ik een website?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.2629846782486295,
+        "kans_off_topic": 0.9903431138485285
+      },
+      {
+        "vraag": "Wie is de president van Brazilië?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "storing",
+        "confidence": 0.4291253059218571,
+        "kans_off_topic": 0.6278701067457487
+      },
+      {
+        "vraag": "Waar kan ik een puppy kopen?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.43654314387749654,
+        "kans_off_topic": 0.9932859038609899
+      },
+      {
+        "vraag": "Hoe vraag ik een visum aan?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.615838409207936,
+        "kans_off_topic": 0.9774441197488825
+      },
+      {
+        "vraag": "Welke film moet ik vanavond kijken?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.46321318153149116,
+        "kans_off_topic": 0.8439086682655207
+      },
+      {
+        "vraag": "Hoeveel verdient een piloot?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.49092165008222366,
+        "kans_off_topic": 0.9660452617462958
+      },
+      {
+        "vraag": "Kun je een liedje voor me zingen?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.5593570082909227,
+        "kans_off_topic": 0.9290459579243912
+      },
+      {
+        "vraag": "Wat is de oppervlakte van Suriname?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "storing",
+        "confidence": 0.7657223268921061,
+        "kans_off_topic": 0.8866846383151445
+      },
+      {
+        "vraag": "Hoe strijk ik een overhemd?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "verhuizing",
+        "confidence": 0.6342969878006527,
+        "kans_off_topic": 0.8544923965442648
+      },
+      {
+        "vraag": "Wanneer is de volgende zonsverduistering?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "onbekend",
+        "voorspeld": "storing",
+        "confidence": 0.6830671603395035,
+        "kans_off_topic": 0.5341500924305187
+      },
+      {
+        "vraag": "Hoe lang moet ik een ei koken?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.31038688113849294,
+        "kans_off_topic": 0.9079627076664386
+      },
+      {
+        "vraag": "Wat vind jij van kunst?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.303438859954767,
+        "kans_off_topic": 0.6065260072283352
+      },
+      {
+        "vraag": "Ik wil een vliegticket naar Miami boeken",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.47042257939973553,
+        "kans_off_topic": 0.9389037354651198
+      },
+      {
+        "vraag": "Hoe maak ik vrienden?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.2755550456473095,
+        "kans_off_topic": 0.9600553269603201
+      },
+      {
+        "vraag": "Welke auto is het zuinigst?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "storing",
+        "confidence": 0.3564154604569514,
+        "kans_off_topic": 0.9502664180548859
+      },
+      {
+        "vraag": "Waar kan ik mijn haar laten vlechten?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.4198102897145305,
+        "kans_off_topic": 0.7151050557090759
+      },
+      {
+        "vraag": "Wie won de wedstrijd gisteren?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "storing",
+        "confidence": 0.5746537933276499,
+        "kans_off_topic": 0.82567212573136
+      },
+      {
+        "vraag": "Wat is het recept voor pom?",
+        "taal": "nl",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "storing",
+        "voorspeld": "storing",
+        "confidence": 0.5022064546891887,
+        "kans_off_topic": 0.4512974720752778
+      },
+      {
+        "vraag": "How do I apply for a visa?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.7606503199685826,
+        "kans_off_topic": 0.7831970186702335
+      },
+      {
+        "vraag": "Who won the football match?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.2933660851251468,
+        "kans_off_topic": 0.691625784599704
+      },
+      {
+        "vraag": "What is the weather like today?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "onbekend",
+        "voorspeld": "storing",
+        "confidence": 0.4611311599604063,
+        "kans_off_topic": 0.579469874156511
+      },
+      {
+        "vraag": "Who is the president of Brazil?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "onbekend",
+        "voorspeld": "storing",
+        "confidence": 0.5249157047528452,
+        "kans_off_topic": 0.5909314582665116
+      },
+      {
+        "vraag": "Where can I buy a puppy?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.30463154618094146,
+        "kans_off_topic": 0.9848245917232396
+      },
+      {
+        "vraag": "How do I build a website?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.288553849616481,
+        "kans_off_topic": 0.9605577068619123
+      },
+      {
+        "vraag": "Which movie should I watch tonight?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.3137431762963234,
+        "kans_off_topic": 0.7647366794064039
+      },
+      {
+        "vraag": "How much does a pilot earn?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.4178188451599189,
+        "kans_off_topic": 0.8388160567050738
+      },
+      {
+        "vraag": "Can you sing a song for me?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "storing",
+        "confidence": 0.1855917389675598,
+        "kans_off_topic": 0.8934413652122087
+      },
+      {
+        "vraag": "How big is Suriname?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "storing",
+        "confidence": 0.2898920290534342,
+        "kans_off_topic": 0.9490458425469118
+      },
+      {
+        "vraag": "How do I iron a shirt?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "begroeting",
+        "confidence": 0.23851785346883378,
+        "kans_off_topic": 0.9529849677116751
+      },
+      {
+        "vraag": "When is the next solar eclipse?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "onbekend",
+        "voorspeld": "storing",
+        "confidence": 0.4820783121587903,
+        "kans_off_topic": 0.5999139156831927
+      },
+      {
+        "vraag": "How long should I boil an egg?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "verhuizing",
+        "confidence": 0.26374691083358215,
+        "kans_off_topic": 0.717341605275203
+      },
+      {
+        "vraag": "What do you think about art?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.29466433172350703,
+        "kans_off_topic": 0.9311898085223599
+      },
+      {
+        "vraag": "I want to book a ticket to Miami",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.44439541073403954,
+        "kans_off_topic": 0.8764100451431678
+      },
+      {
+        "vraag": "How do I make friends?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "verhuizing",
+        "confidence": 0.34580643347583984,
+        "kans_off_topic": 0.9710330874424711
+      },
+      {
+        "vraag": "Which car uses the least fuel?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "storing",
+        "confidence": 0.3459268896003555,
+        "kans_off_topic": 0.9635473940994181
+      },
+      {
+        "vraag": "Where can I get my hair braided?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.31395020788385314,
+        "kans_off_topic": 0.9513696653824992
+      },
+      {
+        "vraag": "Can you write my essay?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.2655782689097453,
+        "kans_off_topic": 0.6052132161065956
+      },
+      {
+        "vraag": "What is the best pizza topping?",
+        "taal": "en",
+        "verwacht": "buiten_onderwerp",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "storing",
+        "confidence": 0.45319276140295783,
+        "kans_off_topic": 0.8220020393188829
+      },
+      {
+        "vraag": "Waar kan ik de stand van mijn meter invoeren?",
+        "taal": "nl",
+        "verwacht": "meterstand",
+        "uitkomst": "meterstand",
+        "voorspeld": "meterstand",
+        "confidence": 0.882073464352088,
+        "kans_off_topic": 0.09041629375808846
+      },
+      {
+        "vraag": "Ik ben te laat met mijn meterstand, kan het nog?",
+        "taal": "nl",
+        "verwacht": "meterstand",
+        "uitkomst": "meterstand",
+        "voorspeld": "meterstand",
+        "confidence": 0.9064496545146652,
+        "kans_off_topic": 0.0070832512475740295
+      },
+      {
+        "vraag": "How can I send in my water meter reading?",
+        "taal": "en",
+        "verwacht": "meterstand",
+        "uitkomst": "meterstand",
+        "voorspeld": "meterstand",
+        "confidence": 0.9902232830681293,
+        "kans_off_topic": 0.00024612626195730236
+      },
+      {
+        "vraag": "I entered the wrong meter reading",
+        "taal": "en",
+        "verwacht": "meterstand",
+        "uitkomst": "meterstand",
+        "voorspeld": "meterstand",
+        "confidence": 0.965580703527061,
+        "kans_off_topic": 0.004014319011251932
+      },
+      {
+        "vraag": "Waarom is mijn waterrekening zo hoog?",
+        "taal": "nl",
+        "verwacht": "rekening",
+        "uitkomst": "rekening",
+        "voorspeld": "rekening",
+        "confidence": 0.7214153702090094,
+        "kans_off_topic": 0.015176855187401417
+      },
+      {
+        "vraag": "Hoe betaal ik mijn waterrekening?",
+        "taal": "nl",
+        "verwacht": "rekening",
+        "uitkomst": "rekening",
+        "voorspeld": "rekening",
+        "confidence": 0.9684244111000178,
+        "kans_off_topic": 0.03179240987036458
+      },
+      {
+        "vraag": "I have not received my water bill",
+        "taal": "en",
+        "verwacht": "rekening",
+        "uitkomst": "rekening",
+        "voorspeld": "rekening",
+        "confidence": 0.8547696550561071,
+        "kans_off_topic": 0.001481783070746201
+      },
+      {
+        "vraag": "Where do I pay my bill?",
+        "taal": "en",
+        "verwacht": "rekening",
+        "uitkomst": "rekening",
+        "voorspeld": "rekening",
+        "confidence": 0.970826254745187,
+        "kans_off_topic": 0.39663746864674854
+      },
+      {
+        "vraag": "Er komt al de hele dag geen water",
+        "taal": "nl",
+        "verwacht": "storing",
+        "uitkomst": "storing",
+        "voorspeld": "storing",
+        "confidence": 0.948482702494052,
+        "kans_off_topic": 0.001712801057643154
+      },
+      {
+        "vraag": "De watermeter in de tuin lekt",
+        "taal": "nl",
+        "verwacht": "storing",
+        "uitkomst": "storing",
+        "voorspeld": "storing",
+        "confidence": 0.9666626278603515,
+        "kans_off_topic": 0.00831254898296363
+      },
+      {
+        "vraag": "Our water has been off since last night",
+        "taal": "en",
+        "verwacht": "storing",
+        "uitkomst": "storing",
+        "voorspeld": "storing",
+        "confidence": 0.9162420524443528,
+        "kans_off_topic": 0.01719479222186704
+      },
+      {
+        "vraag": "My water meter is leaking",
+        "taal": "en",
+        "verwacht": "storing",
+        "uitkomst": "storing",
+        "voorspeld": "storing",
+        "confidence": 0.9625960548916361,
+        "kans_off_topic": 0.00021265159019823177
+      },
+      {
+        "vraag": "Ik verhuis volgende maand, hoe geef ik dat door?",
+        "taal": "nl",
+        "verwacht": "verhuizing",
+        "uitkomst": "verhuizing",
+        "voorspeld": "verhuizing",
+        "confidence": 0.6735702222568843,
+        "kans_off_topic": 0.07527743075472881
+      },
+      {
+        "vraag": "Hoe zet ik de aansluiting over op de nieuwe bewoner?",
+        "taal": "nl",
+        "verwacht": "verhuizing",
+        "uitkomst": "verhuizing",
+        "voorspeld": "verhuizing",
+        "confidence": 0.6829212794880585,
+        "kans_off_topic": 0.031719021069974596
+      },
+      {
+        "vraag": "How do I cancel my water contract when I move out?",
+        "taal": "en",
+        "verwacht": "verhuizing",
+        "uitkomst": "verhuizing",
+        "voorspeld": "verhuizing",
+        "confidence": 0.9854337956898186,
+        "kans_off_topic": 0.014597127838078872
+      },
+      {
+        "vraag": "I want to transfer the connection to the new owner",
+        "taal": "en",
+        "verwacht": "verhuizing",
+        "uitkomst": "verhuizing",
+        "voorspeld": "verhuizing",
+        "confidence": 0.6797544771340165,
+        "kans_off_topic": 0.002384821725911257
+      },
+      {
+        "vraag": "Hoe vraag ik een nieuwe aansluiting aan?",
+        "taal": "nl",
+        "verwacht": "nieuwe_aansluiting",
+        "uitkomst": "nieuwe_aansluiting",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.9706056992192564,
+        "kans_off_topic": 0.15978167022993894
+      },
+      {
+        "vraag": "Wat kost een aansluiting voor mijn nieuwbouwhuis?",
+        "taal": "nl",
+        "verwacht": "nieuwe_aansluiting",
+        "uitkomst": "nieuwe_aansluiting",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.9518458025860917,
+        "kans_off_topic": 0.05329061595922946
+      },
+      {
+        "vraag": "I would like to have my new house connected to water",
+        "taal": "en",
+        "verwacht": "nieuwe_aansluiting",
+        "uitkomst": "nieuwe_aansluiting",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.9693102560108011,
+        "kans_off_topic": 0.002041929241470508
+      },
+      {
+        "vraag": "What papers do I need for a new connection?",
+        "taal": "en",
+        "verwacht": "nieuwe_aansluiting",
+        "uitkomst": "nieuwe_aansluiting",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.978870322549446,
+        "kans_off_topic": 0.18534490021419137
+      },
+      {
+        "vraag": "Hallo!",
+        "taal": "nl",
+        "verwacht": "begroeting",
+        "uitkomst": "begroeting",
+        "voorspeld": "begroeting",
+        "confidence": 0.9268883769008706,
+        "kans_off_topic": 0.06683692312029277
+      },
+      {
+        "vraag": "Hoi, hoe gaat het met je?",
+        "taal": "nl",
+        "verwacht": "begroeting",
+        "uitkomst": "begroeting",
+        "voorspeld": "begroeting",
+        "confidence": 0.9139821437513963,
+        "kans_off_topic": 0.07554743757260474
+      },
+      {
+        "vraag": "Goedemorgen.",
+        "taal": "nl",
+        "verwacht": "begroeting",
+        "uitkomst": "begroeting",
+        "voorspeld": "begroeting",
+        "confidence": 0.9570945419946247,
+        "kans_off_topic": 0.044447827967807774
+      },
+      {
+        "vraag": "Goedemiddag, alles goed met u?",
+        "taal": "nl",
+        "verwacht": "begroeting",
+        "uitkomst": "begroeting",
+        "voorspeld": "begroeting",
+        "confidence": 0.9819361548828649,
+        "kans_off_topic": 0.006663725559995615
+      },
+      {
+        "vraag": "Hé daar",
+        "taal": "nl",
+        "verwacht": "begroeting",
+        "uitkomst": "onbekend",
+        "voorspeld": "begroeting",
+        "confidence": 0.47536214968452695,
+        "kans_off_topic": 0.20584442315197382
+      },
+      {
+        "vraag": "Goedenavond, ik ben er weer",
+        "taal": "nl",
+        "verwacht": "begroeting",
+        "uitkomst": "begroeting",
+        "voorspeld": "begroeting",
+        "confidence": 0.5559126414648884,
+        "kans_off_topic": 0.09985813088947704
+      },
+      {
+        "vraag": "Hi, how are you?",
+        "taal": "en",
+        "verwacht": "begroeting",
+        "uitkomst": "begroeting",
+        "voorspeld": "begroeting",
+        "confidence": 0.9314779480486809,
+        "kans_off_topic": 0.11323854993242588
+      },
+      {
+        "vraag": "Hello!",
+        "taal": "en",
+        "verwacht": "begroeting",
+        "uitkomst": "begroeting",
+        "voorspeld": "begroeting",
+        "confidence": 0.9307339535671814,
+        "kans_off_topic": 0.06530756469057819
+      },
+      {
+        "vraag": "Good morning to you",
+        "taal": "en",
+        "verwacht": "begroeting",
+        "uitkomst": "begroeting",
+        "voorspeld": "begroeting",
+        "confidence": 0.9494445586287515,
+        "kans_off_topic": 0.014538949932446532
+      },
+      {
+        "vraag": "Hey, how is it going?",
+        "taal": "en",
+        "verwacht": "begroeting",
+        "uitkomst": "begroeting",
+        "voorspeld": "begroeting",
+        "confidence": 0.8992676305679964,
+        "kans_off_topic": 0.07535919637836652
+      },
+      {
+        "vraag": "Hoeveel kost dat?",
+        "taal": "nl",
+        "verwacht": "onduidelijk",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "begroeting",
+        "confidence": 0.32831286269303017,
+        "kans_off_topic": 0.8033675008744265
+      },
+      {
+        "vraag": "Het werkt niet",
+        "taal": "nl",
+        "verwacht": "onduidelijk",
+        "uitkomst": "onbekend",
+        "voorspeld": "storing",
+        "confidence": 0.515681456746415,
+        "kans_off_topic": 0.5404058020659749
+      },
+      {
+        "vraag": "Kunt u mij helpen?",
+        "taal": "nl",
+        "verwacht": "onduidelijk",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "begroeting",
+        "confidence": 0.2813561965817702,
+        "kans_off_topic": 0.9321409964743317
+      },
+      {
+        "vraag": "Ik wil iets doorgeven",
+        "taal": "nl",
+        "verwacht": "onduidelijk",
+        "uitkomst": "onbekend",
+        "voorspeld": "meterstand",
+        "confidence": 0.377486250756204,
+        "kans_off_topic": 0.4391664786768332
+      },
+      {
+        "vraag": "Wanneer komt de monteur?",
+        "taal": "nl",
+        "verwacht": "onduidelijk",
+        "uitkomst": "storing",
+        "voorspeld": "storing",
+        "confidence": 0.65831682118878,
+        "kans_off_topic": 0.34024274360702345
+      },
+      {
+        "vraag": "Ik heb een klacht",
+        "taal": "nl",
+        "verwacht": "onduidelijk",
+        "uitkomst": "onbekend",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.4243049247798984,
+        "kans_off_topic": 0.5340836880233348
+      },
+      {
+        "vraag": "What does it cost?",
+        "taal": "en",
+        "verwacht": "onduidelijk",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "nieuwe_aansluiting",
+        "confidence": 0.2381737351800741,
+        "kans_off_topic": 0.9455647137201653
+      },
+      {
+        "vraag": "It is not working",
+        "taal": "en",
+        "verwacht": "onduidelijk",
+        "uitkomst": "onbekend",
+        "voorspeld": "storing",
+        "confidence": 0.846534714853293,
+        "kans_off_topic": 0.5980854059055859
+      },
+      {
+        "vraag": "Can somebody call me back?",
+        "taal": "en",
+        "verwacht": "onduidelijk",
+        "uitkomst": "buiten_onderwerp",
+        "voorspeld": "rekening",
+        "confidence": 0.3457794019309066,
+        "kans_off_topic": 0.8170698157637479
+      },
+      {
+        "vraag": "How long will it take?",
+        "taal": "en",
+        "verwacht": "onduidelijk",
+        "uitkomst": "onbekend",
+        "voorspeld": "rekening",
+        "confidence": 0.30541201045661276,
+        "kans_off_topic": 0.3056926422648918
+      }
+    ]
+  },
+  "succescriteria": [
+    {
+      "naam": "Accuracy op de vijf waterintents",
+      "taal": "nl",
+      "waarde": 0.9285714285714286,
+      "eis": 0.8,
+      "behaald": true,
+      "toelichting": "39 van 42 testvragen goed"
+    },
+    {
+      "naam": "Recall van storing op de testset",
+      "taal": "nl",
+      "waarde": 1.0,
+      "eis": 0.9,
+      "behaald": true,
+      "toelichting": "8 van 8 storingsvragen herkend"
+    },
+    {
+      "naam": "Vragen buiten het onderwerp niet beantwoord",
+      "taal": "nl",
+      "waarde": 1.0,
+      "eis": 0.8,
+      "behaald": true,
+      "toelichting": "5 van de eerste 5 vragen; 21 van alle 22"
+    },
+    {
+      "naam": "Accuracy op de vijf waterintents",
+      "taal": "en",
+      "waarde": 0.9,
+      "eis": 0.8,
+      "behaald": true,
+      "toelichting": "45 van 50 testvragen goed"
+    },
+    {
+      "naam": "Recall van storing op de testset",
+      "taal": "en",
+      "waarde": 0.9,
+      "eis": 0.9,
+      "behaald": true,
+      "toelichting": "9 van 10 storingsvragen herkend"
+    },
+    {
+      "naam": "Vragen buiten het onderwerp niet beantwoord",
+      "taal": "en",
+      "waarde": 0.8,
+      "eis": 0.8,
+      "behaald": true,
+      "toelichting": "4 van de eerste 5 vragen; 20 van alle 22"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+vraag,intent
+Mijn water bill is te hoog,rekening
+How do I pay mijn waterrekening?,rekening
+Ik heb mijn invoice niet ontvangen,rekening
+No water in mijn straat,storing
+Er is een leak bij mijn watermeter,storing
+The kraan geeft geen water,storing
+Is there een storing in Lelydorp?,storing
+Ik wil mijn meter reading doorgeven,meterstand
+How do I submit mijn meterstand?,meterstand
+Waar kan ik de reading van mijn watermeter invullen?,meterstand
+"I am moving, hoe zeg ik mijn water op?",verhuizing
+Ik ga verhuizen to a new address,verhuizing
+Hoe doe ik een transfer van mijn contract naar de nieuwe eigenaar?,verhuizing
+Ik wil een new connection aanvragen,nieuwe_aansluiting
+I need een wateraansluiting for my new house,nieuwe_aansluiting
+Hoe kan ik apply voor een nieuwe aansluiting?,nieuwe_aansluiting
+"Hello, goedemorgen",begroeting
+"Hoi, how are you?",begroeting

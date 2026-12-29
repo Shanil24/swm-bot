@@ -1,0 +1,126 @@
+{
+  "dataset_vingerafdruk": "361a498609b3dd57",
+  "sklearn_versie": "1.10.0",
+  "random_state": 42,
+  "train_aantal": 425,
+  "test_aantal": 107,
+  "train_per_taal": {
+    "en": 222,
+    "nl": 203
+  },
+  "test_per_taal": {
+    "en": 55,
+    "nl": 52
+  },
+  "beste_per_analyzer": {
+    "char_wb": 0.9236,
+    "word": 0.8513
+  },
+  "intents": [
+    "meterstand",
+    "rekening",
+    "storing",
+    "verhuizing",
+    "nieuwe_aansluiting",
+    "begroeting"
+  ],
+  "algoritme": "Logistic Regression",
+  "C": 10,
+  "tfidf": {
+    "analyzer": "char_wb",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "sublinear_tf": true,
+    "aantal_kenmerken": 7033
+  },
+  "cross_validation": {
+    "methode": "5-voudig, 5 keer herhaald, alleen trainingsdata",
+    "aantal_configuraties": 40,
+    "aantal_gelijkwaardig": 5,
+    "goed_beantwoord": 0.8,
+    "onbekend_geweigerd": 0.68,
+    "macro_f1": 0.9198,
+    "accuracy": 0.9195,
+    "accuracy_spreiding": 0.0356,
+    "recall_storing": 0.9695
+  },
+  "drempel_analyse": [
+    {
+      "drempel": 0.2,
+      "beantwoord": 1.0,
+      "correct_van_beantwoord": 0.9294
+    },
+    {
+      "drempel": 0.25,
+      "beantwoord": 0.9953,
+      "correct_van_beantwoord": 0.9338
+    },
+    {
+      "drempel": 0.3,
+      "beantwoord": 0.9741,
+      "correct_van_beantwoord": 0.942
+    },
+    {
+      "drempel": 0.35,
+      "beantwoord": 0.9459,
+      "correct_van_beantwoord": 0.9527
+    },
+    {
+      "drempel": 0.4,
+      "beantwoord": 0.9059,
+      "correct_van_beantwoord": 0.9662
+    },
+    {
+      "drempel": 0.45,
+      "beantwoord": 0.8588,
+      "correct_van_beantwoord": 0.9726
+    },
+    {
+      "drempel": 0.5,
+      "beantwoord": 0.8188,
+      "correct_van_beantwoord": 0.977
+    },
+    {
+      "drempel": 0.55,
+      "beantwoord": 0.7765,
+      "correct_van_beantwoord": 0.9788
+    },
+    {
+      "drempel": 0.6,
+      "beantwoord": 0.7035,
+      "correct_van_beantwoord": 0.9866
+    },
+    {
+      "drempel": 0.65,
+      "beantwoord": 0.6565,
+      "correct_van_beantwoord": 0.9928
+    },
+    {
+      "drempel": 0.7,
+      "beantwoord": 0.5953,
+      "correct_van_beantwoord": 0.9921
+    },
+    {
+      "drempel": 0.75,
+      "beantwoord": 0.5341,
+      "correct_van_beantwoord": 0.9956
+    },
+    {
+      "drempel": 0.8,
+      "beantwoord": 0.4494,
+      "correct_van_beantwoord": 1.0
+    },
+    {
+      "drempel": 0.85,
+      "beantwoord": 0.3741,
+      "correct_van_beantwoord": 1.0
+    },
+    {
+      "drempel": 0.9,
+      "beantwoord": 0.24,
+      "correct_van_beantwoord": 1.0
+    }
+  ]
+}

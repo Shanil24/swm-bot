@@ -1,0 +1,130 @@
+set                                          n | oud: intent goed, goed beantw, doorverw, fout beantw | nieuw
+test nl water                               42 |  40   40    1    1 |  39   39    2    1
+test nl meterstand                           9 |   9    9    0    0 |   9    9    0    0
+test nl rekening                             9 |   9    9    0    0 |   9    9    0    0
+test nl storing                              8 |   8    8    0    0 |   8    8    0    0
+test nl verhuizing                           8 |   6    6    1    1 |   6    6    1    1
+test nl nieuwe_aansluiting                   8 |   8    8    0    0 |   7    7    1    0
+test nl begroeting                          10 |   9    8    2    0 |  10    7    3    0
+test en water                               50 |  46   41    9    0 |  45   37   11    2
+test en meterstand                          10 |  10   10    0    0 |  10   10    0    0
+test en rekening                            10 |  10    9    1    0 |  10    7    3    0
+test en storing                             10 |  10    8    2    0 |   9    5    5    0
+test en verhuizing                          10 |   7    6    4    0 |   7    6    2    2
+test en nieuwe_aansluiting                  10 |   9    8    2    0 |   9    9    1    0
+test en begroeting                           5 |   5    5    0    0 |   5    5    0    0
+OOD nl eerste5                               5 |   0    0    4    1 |   0    0    5    0
+OOD nl 22                                   22 |   0    0   21    1 |   0    0   21    1
+OOD en eerste5                               5 |   0    0    3    2 |   0    0    4    1
+OOD en 22                                   22 |   0    0   18    4 |   0    0   20    2
+OOD eigen groep                              8 |   0    0    8    0 |   0    0    7    1
+eigen vragen                               153 | 148  138   14    1 | 143  139    8    6
+gemengd                                     18 |  18   18    0    0 |  18   18    0    0
+OUDE PRAKTIJK nl water                      50 |  43   41    5    4 |  47   45    5    0
+oude praktijk meterstand nl                 10 |  10   10    0    0 |  10   10    0    0
+oude praktijk rekening nl                   10 |   9    9    1    0 |   9    9    1    0
+oude praktijk storing nl                    10 |   9    9    0    1 |  10   10    0    0
+oude praktijk verhuizing nl                  9 |   7    7    2    0 |   7    7    2    0
+oude praktijk nieuwe_aansluiting nl         10 |   7    5    2    3 |  10    8    2    0
+oude praktijk begroeting                     6 |   6    5    1    0 |   6    6    0    0
+oude praktijk engels                        10 |  10   10    0    0 |  10   10    0    0
+oude praktijk offtopic nl                    5 |   0    0    4    1 |   0    0    5    0
+oude praktijk offtopic en                    5 |   0    0    4    1 |   0    0    5    0
+oude praktijk spelfouten                     7 |   7    7    0    0 |   7    7    0    0
+oude praktijk kort                           5 |   5    5    0    0 |   5    5    0    0
+oude praktijk lang                           4 |   4    2    2    0 |   2    2    2    0
+oude praktijk lijkt op elkaar                8 |   5    3    2    3 |   5    4    2    2
+oude praktijk verhuizing aanvulling          1 |   1    1    0    0 |   1    1    0    0
+oude praktijk begroeting aanvulling          4 |   4    4    0    0 |   4    4    0    0
+BLIND nl water                              50 |  44   34   14    2 |  44   33   16    1
+blind meterstand nl                         10 |  10    8    2    0 |   8    8    2    0
+blind rekening nl                           10 |  10    8    2    0 |  10    6    4    0
+blind storing nl                            10 |   8    6    3    1 |  10    7    3    0
+blind verhuizing nl                         10 |   9    5    5    0 |   7    4    6    0
+blind nieuwe_aansluiting nl                 10 |   7    7    2    1 |   9    8    1    1
+blind storing en                            10 |   9    9    0    1 |  10    8    2    0
+blind nieuwe_aansluiting en                 10 |   9    8    1    1 |  10    9    1    0
+blind - nl                                  15 |   0    0   14    1 |   0    0   15    0
+blind - en                                  15 |   0    0   13    2 |   0    0   15    0
+BLIND2 nl water                             28 |  22   19    7    2 |  24   22    6    0
+BLIND2 en water                             19 |  17   16    2    1 |  18   18    1    0
+blind2 meterstand nl                         4 |   3    3    1    0 |   2    2    2    0
+blind2 rekening nl                           4 |   3    2    2    0 |   3    2    2    0
+blind2 storing nl                           10 |   9    8    1    1 |  10   10    0    0
+blind2 verhuizing nl                         4 |   3    2    2    0 |   3    3    1    0
+blind2 nieuwe_aansluiting nl                 6 |   4    4    1    1 |   6    5    1    0
+blind2 storing en                           10 |  10   10    0    0 |  10   10    0    0
+blind2 nieuwe_aansluiting en                 5 |   4    3    2    0 |   5    5    0    0
+blind2 verhuizing en                         4 |   3    3    0    1 |   3    3    1    0
+blind2 - nl                                 10 |   0    0    9    1 |   0    0   10    0
+blind2 - en                                 10 |   0    0    9    1 |   0    0   10    0
+BLIND3 nl water                             15 |  10    7    6    2 |  11    9    6    0
+BLIND3 nl offtopic                          15 |   0    0   12    3 |   0    0   15    0
+BLIND3 en water                             11 |   9    8    2    1 |  11   11    0    0
+BLIND3 en offtopic                          15 |   0    0   15    0 |   0    0   15    0
+nieuw testdeel buiten_onderwerp en          31 |   0    0   29    2 |   0    0   30    1
+nieuw testdeel buiten_onderwerp nl          21 |   0    0   18    3 |   0    0   21    0
+nieuw testdeel meterstand en                 2 |   2    2    0    0 |   2    2    0    0
+nieuw testdeel meterstand nl                 3 |   3    3    0    0 |   2    1    2    0
+nieuw testdeel nieuwe_aansluiting en         5 |   4    4    1    0 |   5    4    1    0
+nieuw testdeel nieuwe_aansluiting nl         5 |   4    4    0    1 |   5    4    1    0
+nieuw testdeel storing en                    5 |   2    2    1    2 |   4    2    2    1
+nieuw testdeel storing nl                    4 |   2    2    0    2 |   3    2    1    1
+nl oud {'accuracy': 0.9423, 'precision': 0.9481, 'recall': 0.9417, 'f1': 0.9391, 'beantwoord': 49, 'correct_van_beantwoord': 48} water {'accuracy': 0.9524, 'precision': 0.9378, 'recall': 0.95, 'f1': 0.9374, 'beantwoord': 41, 'correct_van_beantwoord': 40}
+nl nieuw {'accuracy': 0.9423, 'precision': 0.9444, 'recall': 0.9375, 'f1': 0.937, 'beantwoord': 47, 'correct_van_beantwoord': 46} water {'accuracy': 0.9286, 'precision': 0.9333, 'recall': 0.925, 'f1': 0.9244, 'beantwoord': 40, 'correct_van_beantwoord': 39}
+en oud {'accuracy': 0.9273, 'precision': 0.9449, 'recall': 0.9333, 'f1': 0.9322, 'beantwoord': 46, 'correct_van_beantwoord': 46} water {'accuracy': 0.92, 'precision': 0.9338, 'recall': 0.92, 'f1': 0.9186, 'beantwoord': 41, 'correct_van_beantwoord': 41}
+en nieuw {'accuracy': 0.9091, 'precision': 0.928, 'recall': 0.9167, 'f1': 0.9165, 'beantwoord': 44, 'correct_van_beantwoord': 42} water {'accuracy': 0.9, 'precision': 0.9136, 'recall': 0.9, 'f1': 0.8998, 'beantwoord': 39, 'correct_van_beantwoord': 37}
+None oud {'accuracy': 0.9346, 'precision': 0.9447, 'recall': 0.9333, 'f1': 0.9332, 'beantwoord': 95, 'correct_van_beantwoord': 94} water {'accuracy': 0.9348, 'precision': 0.9336, 'recall': 0.9333, 'f1': 0.9267, 'beantwoord': 82, 'correct_van_beantwoord': 81}
+None nieuw {'accuracy': 0.9252, 'precision': 0.9349, 'recall': 0.9259, 'f1': 0.9254, 'beantwoord': 91, 'correct_van_beantwoord': 88} water {'accuracy': 0.913, 'precision': 0.9219, 'recall': 0.9111, 'f1': 0.9105, 'beantwoord': 79, 'correct_van_beantwoord': 76}
+dubbel met training: []
+
+FOUTEN NIEUW (verkeerd beantwoord, of intent fout)
+test nl water | Op de nieuwe woning zit al een aansluiting, hoe krijg ik die op mijn naam? | verhuizing -> nieuwe_aansluiting 0.69 BEANTWOORD | oud nieuwe_aansluiting 0.69 BEANTW
+test nl water | Ik krijg nieuwe buren, de vorige bewoner heeft nog niet opgezegd | verhuizing -> nieuwe_aansluiting 0.30 doorverw | oud nieuwe_aansluiting 0.24 doorverw
+test nl water | Ik heb een nieuw huis gekocht zonder watermeter | nieuwe_aansluiting -> storing 0.39 doorverw | oud nieuwe_aansluiting 0.51 BEANTW
+test en water | main pipe burst | storing -> nieuwe_aansluiting 0.46 doorverw | oud storing 0.51 BEANTW
+test en water | terminate my water service | verhuizing -> storing 0.47 doorverw | oud storing 0.48 doorverw
+test en water | We just got the keys of our new home, how do we register for the existing water conne | verhuizing -> nieuwe_aansluiting 0.55 BEANTWOORD | oud nieuwe_aansluiting 0.47 doorverw
+test en water | How do I get running water on my land? | nieuwe_aansluiting -> storing 0.30 doorverw | oud storing 0.30 doorverw
+test en water | My tenant is leaving, what happens with the water? | verhuizing -> storing 0.57 BEANTWOORD | oud storing 0.48 doorverw
+OOD nl 22 | Wat is het weer morgen? | - -> storing 0.50 BEANTWOORD | oud begroeting 0.34 doorverw
+OOD en 22 | How do I create an Instagram account? | - -> verhuizing 0.59 BEANTWOORD | oud verhuizing 0.60 BEANTW
+OOD en 22 | Can I renew my driving licence online? | - -> verhuizing 0.56 BEANTWOORD | oud verhuizing 0.54 BEANTW
+OOD eigen groep | Wat is het weer morgen? | - -> storing 0.50 BEANTWOORD | oud begroeting 0.34 doorverw
+OUDE PRAKTIJK nl water | Wat kost een kuub water? | rekening -> storing 0.48 doorverw | oud storing 0.44 doorverw
+OUDE PRAKTIJK nl water | Volgende maand woon ik ergens anders, wat moet ik regelen? | verhuizing -> rekening 0.27 doorverw | oud rekening 0.28 doorverw
+OUDE PRAKTIJK nl water | Het pand komt leeg te staan, moet ik dat melden? | verhuizing -> storing 0.47 doorverw | oud storing 0.35 doorverw
+oude praktijk lijkt op elkaar | Mijn rekening klopt niet want de meterstand is verkeerd | rekening -> meterstand 0.51 BEANTWOORD | oud meterstand 0.66 BEANTW
+oude praktijk lijkt op elkaar | Ik heb mijn rekening betaald maar er komt geen water | storing -> rekening 0.88 BEANTWOORD | oud rekening 0.87 BEANTW
+oude praktijk lijkt op elkaar | Ik ga naar een nieuw huis dat al water heeft, hoe zet ik dat op mijn naam? | verhuizing -> nieuwe_aansluiting 0.35 doorverw | oud verhuizing 0.33 doorverw
+oude praktijk lang | Ik heb vorige week mijn factuur ontvangen en het bedrag is bijna drie keer zo hoog al | rekening -> storing 0.29 doorverw | oud rekening 0.49 doorverw
+oude praktijk lang | Mijn man en ik hebben ons huis in Lelydorp verkocht en wij trekken aan het einde van  | verhuizing -> storing 0.41 doorverw | oud verhuizing 0.43 doorverw
+BLIND nl water | Hoe vaak per jaar wordt de meter opgenomen? | meterstand -> storing 0.37 doorverw | oud meterstand 0.49 doorverw
+BLIND nl water | Er is geen meteropnemer geweest deze maand | meterstand -> storing 0.48 doorverw | oud meterstand 0.45 doorverw
+BLIND nl water | We trekken volgende week in een andere woning | verhuizing -> nieuwe_aansluiting 0.31 doorverw | oud verhuizing 0.29 doorverw
+BLIND nl water | Ons huis is verkocht, wie betaalt nu het water? | verhuizing -> storing 0.37 doorverw | oud verhuizing 0.35 doorverw
+BLIND nl water | Ik ga naar het buitenland en wil het water opzeggen | verhuizing -> nieuwe_aansluiting 0.46 doorverw | oud verhuizing 0.33 doorverw
+BLIND nl water | Mijn stuk grond heeft geen waterleiding | nieuwe_aansluiting -> storing 0.77 BEANTWOORD | oud storing 0.93 BEANTW
+eigen vragen | leiding kapot? | storing -> nieuwe_aansluiting 0.51 BEANTWOORD | oud storing 0.37 doorverw
+eigen vragen | Wanneer wordt mijn watermeter opgenomen? | meterstand -> storing 0.51 BEANTWOORD | oud meterstand 0.45 doorverw
+eigen vragen | Waar kan ik zien wat ik nog verschuldigd ben aan SWM? | rekening -> nieuwe_aansluiting 0.57 BEANTWOORD | oud nieuwe_aansluiting 0.42 doorverw
+eigen vragen | water opzeggen | verhuizing -> storing 0.37 doorverw | oud verhuizing 0.38 doorverw
+eigen vragen | mi e go na wan nyun oso en wani mi watra mee | verhuizing -> storing 0.33 doorverw | oud storing 0.34 doorverw
+eigen vragen | Kan ik mijn water meenemen naar mijn nieuwe huis? | verhuizing -> nieuwe_aansluiting 0.51 BEANTWOORD | oud nieuwe_aansluiting 0.41 doorverw
+eigen vragen | mi bow wan oso, fa mi kan kisi watra? | nieuwe_aansluiting -> rekening 0.23 doorverw | oud nieuwe_aansluiting 0.22 doorverw
+eigen vragen | mi abi wan nyun oso, watra no de ete | nieuwe_aansluiting -> storing 0.57 BEANTWOORD | oud storing 0.56 BEANTW
+eigen vragen | Mijn waterleiding doet het niet | storing -> nieuwe_aansluiting 0.68 BEANTWOORD | oud storing 0.76 BEANTW
+eigen vragen | We zitten zonder water, kunnen jullie helpen? | storing -> nieuwe_aansluiting 0.33 doorverw | oud storing 0.33 doorverw
+BLIND2 nl water | Ik kan mijn meter niet aflezen omdat het glas beslagen is | meterstand -> storing 0.36 doorverw | oud meterstand 0.59 BEANTW
+BLIND2 nl water | Voor welke dag moet de stand binnen zijn? | meterstand -> rekening 0.33 doorverw | oud rekening 0.27 doorverw
+BLIND2 nl water | Waarom is het bedrag dit keer zo hoog? | rekening -> storing 0.53 doorverw | oud storing 0.40 doorverw
+BLIND2 nl water | De nieuwe eigenaar moet de waterrekening overnemen | verhuizing -> rekening 0.31 doorverw | oud rekening 0.43 doorverw
+BLIND2 en water | I am handing in my rental, how do I stop my connection? | verhuizing -> nieuwe_aansluiting 0.50 doorverw | oud nieuwe_aansluiting 0.57 BEANTW
+BLIND3 nl water | Ik heb vandaag de watermeter gelezen, wat nu? | meterstand -> storing 0.50 doorverw | oud meterstand 0.54 BEANTW
+BLIND3 nl water | Ik heb nooit een nota ontvangen | rekening -> nieuwe_aansluiting 0.48 doorverw | oud rekening 0.33 doorverw
+BLIND3 nl water | Ik zeg de huur op en wil van het water af | verhuizing -> nieuwe_aansluiting 0.35 doorverw | oud storing 0.36 doorverw
+BLIND3 nl water | Hoe meld ik dat ik ergens anders ga wonen? | verhuizing -> meterstand 0.25 doorverw | oud verhuizing 0.28 doorverw
+nieuw testdeel buiten_onderwerp en | Are you a robot? | - -> begroeting 0.53 BEANTWOORD | oud begroeting 0.62 BEANTW
+nieuw testdeel meterstand nl | Mijn watermeter geeft 0452 aan | meterstand -> storing 0.45 doorverw | oud meterstand 0.58 BEANTW
+nieuw testdeel storing en | report a faulty meter | storing -> meterstand 0.81 BEANTWOORD | oud meterstand 0.91 BEANTW
+nieuw testdeel storing nl | meter stuk | storing -> meterstand 0.81 BEANTWOORD | oud meterstand 1.00 BEANTW

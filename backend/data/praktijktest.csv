@@ -1,0 +1,81 @@
+vraag,intent,taal
+Wie speelt vandaag voetbal?,off_topic,nl
+Wat is het weer morgen in Paramaribo?,off_topic,nl
+Hoe maak ik een website?,off_topic,nl
+Wie is de president van Brazilië?,off_topic,nl
+Waar kan ik een puppy kopen?,off_topic,nl
+Hoe vraag ik een visum aan?,off_topic,nl
+Welke film moet ik vanavond kijken?,off_topic,nl
+Hoeveel verdient een piloot?,off_topic,nl
+Kun je een liedje voor me zingen?,off_topic,nl
+Wat is de oppervlakte van Suriname?,off_topic,nl
+Hoe strijk ik een overhemd?,off_topic,nl
+Wanneer is de volgende zonsverduistering?,off_topic,nl
+Hoe lang moet ik een ei koken?,off_topic,nl
+Wat vind jij van kunst?,off_topic,nl
+Ik wil een vliegticket naar Miami boeken,off_topic,nl
+Hoe maak ik vrienden?,off_topic,nl
+Welke auto is het zuinigst?,off_topic,nl
+Waar kan ik mijn haar laten vlechten?,off_topic,nl
+Wie won de wedstrijd gisteren?,off_topic,nl
+Wat is het recept voor pom?,off_topic,nl
+How do I apply for a visa?,off_topic,en
+Who won the football match?,off_topic,en
+What is the weather like today?,off_topic,en
+Who is the president of Brazil?,off_topic,en
+Where can I buy a puppy?,off_topic,en
+How do I build a website?,off_topic,en
+Which movie should I watch tonight?,off_topic,en
+How much does a pilot earn?,off_topic,en
+Can you sing a song for me?,off_topic,en
+How big is Suriname?,off_topic,en
+How do I iron a shirt?,off_topic,en
+When is the next solar eclipse?,off_topic,en
+How long should I boil an egg?,off_topic,en
+What do you think about art?,off_topic,en
+I want to book a ticket to Miami,off_topic,en
+How do I make friends?,off_topic,en
+Which car uses the least fuel?,off_topic,en
+Where can I get my hair braided?,off_topic,en
+Can you write my essay?,off_topic,en
+What is the best pizza topping?,off_topic,en
+Waar kan ik de stand van mijn meter invoeren?,meterstand,nl
+"Ik ben te laat met mijn meterstand, kan het nog?",meterstand,nl
+How can I send in my water meter reading?,meterstand,en
+I entered the wrong meter reading,meterstand,en
+Waarom is mijn waterrekening zo hoog?,rekening,nl
+Hoe betaal ik mijn waterrekening?,rekening,nl
+I have not received my water bill,rekening,en
+Where do I pay my bill?,rekening,en
+Er komt al de hele dag geen water,storing,nl
+De watermeter in de tuin lekt,storing,nl
+Our water has been off since last night,storing,en
+My water meter is leaking,storing,en
+"Ik verhuis volgende maand, hoe geef ik dat door?",verhuizing,nl
+Hoe zet ik de aansluiting over op de nieuwe bewoner?,verhuizing,nl
+How do I cancel my water contract when I move out?,verhuizing,en
+I want to transfer the connection to the new owner,verhuizing,en
+Hoe vraag ik een nieuwe aansluiting aan?,nieuwe_aansluiting,nl
+Wat kost een aansluiting voor mijn nieuwbouwhuis?,nieuwe_aansluiting,nl
+I would like to have my new house connected to water,nieuwe_aansluiting,en
+What papers do I need for a new connection?,nieuwe_aansluiting,en
+Hallo!,begroeting,nl
+"Hoi, hoe gaat het met je?",begroeting,nl
+Goedemorgen.,begroeting,nl
+"Goedemiddag, alles goed met u?",begroeting,nl
+Hé daar,begroeting,nl
+"Goedenavond, ik ben er weer",begroeting,nl
+"Hi, how are you?",begroeting,en
+Hello!,begroeting,en
+Good morning to you,begroeting,en
+"Hey, how is it going?",begroeting,en
+Hoeveel kost dat?,onduidelijk,nl
+Het werkt niet,onduidelijk,nl
+Kunt u mij helpen?,onduidelijk,nl
+Ik wil iets doorgeven,onduidelijk,nl
+Wanneer komt de monteur?,onduidelijk,nl
+Ik heb een klacht,onduidelijk,nl
+What does it cost?,onduidelijk,en
+It is not working,onduidelijk,en
+Can somebody call me back?,onduidelijk,en
+How long will it take?,onduidelijk,en
