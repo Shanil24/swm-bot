@@ -1,6 +1,8 @@
 import type { Taal } from '../chat/teksten'
 
 const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://127.0.0.1:8000'
+/** Ruim, omdat een gratis server na stilte ongeveer een minuut nodig heeft om te starten. */
+const MAX_WACHTTIJD = 90_000
 
 export type Intent = 'meterstand' | 'rekening' | 'storing' | 'verhuizing' | 'nieuwe_aansluiting' | 'begroeting'
 
@@ -143,7 +145,7 @@ export class ApiFout extends Error {
 async function haal<T>(pad: string, init: RequestInit & { signal: AbortSignal }): Promise<T> {
   let r: Response
   try {
-    r = await fetch(API_URL + pad, { ...init, signal: AbortSignal.any([init.signal, AbortSignal.timeout(10_000)]) })
+    r = await fetch(API_URL + pad, { ...init, signal: AbortSignal.any([init.signal, AbortSignal.timeout(MAX_WACHTTIJD)]) })
   } catch (e) {
     if (init.signal.aborted) throw e
     throw new ApiFout('Ik kan de server nu niet bereiken. Controleer of de backend draait en probeer het opnieuw.', 'onbereikbaar')
@@ -157,6 +159,9 @@ async function haal<T>(pad: string, init: RequestInit & { signal: AbortSignal })
   }
   return data as T
 }
+
+/** Laat een slapende server alvast starten terwijl de bezoeker de pagina bekijkt. Mislukt dit, dan is dat geen probleem. */
+export const maakWakker = () => void fetch(API_URL + '/health').catch(() => undefined)
 
 export const voorspel = (vraag: string, signal: AbortSignal) =>
   haal<Antwoord>('/predict', {

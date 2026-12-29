@@ -8,6 +8,7 @@ import { ChatDock } from './chat/ChatDock'
 import { ChatProvider } from './chat/ChatProvider'
 import { Footer } from './components/Footer'
 import { Navigatie } from './components/Navigatie'
+import { maakWakker } from './lib/api'
 import { Home } from './pages/Home'
 import './styles.css'
 
@@ -48,4 +49,5 @@ declare module '@tanstack/react-router' {
   interface Register { router: typeof router }
 }
 
+maakWakker()
 createRoot(document.getElementById('root')!).render(<StrictMode><RouterProvider router={router} /></StrictMode>)
