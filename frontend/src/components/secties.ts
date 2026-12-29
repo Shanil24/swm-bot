@@ -1,7 +1,2 @@
-export const SECTIES = [
-  { hash: 'home', naam: 'Home' },
-  { hash: 'diensten', naam: 'Diensten' },
-  { hash: 'over-swm', naam: 'Over SWM' },
-  { hash: 'veelgestelde-vragen', naam: 'Veelgestelde vragen' },
-  { hash: 'contact', naam: 'Contact' },
-]
+/** Secties van de startpagina. De naam staat in de vertalingen onder nav. */
+export const SECTIES = ['home', 'diensten', 'over-swm', 'veelgestelde-vragen', 'contact'] as const

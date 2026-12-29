@@ -8,7 +8,7 @@ export function Golf({ className }: { className: string }) {
 }
 
 /** Twee doorlopende golflagen onderaan een donker vlak. De kleur is die van het volgende vlak. */
-export function Golven({ className = 'text-white', hoogte = 'h-14 sm:h-24' }: { className?: string; hoogte?: string }) {
+export function Golven({ className = 'text-vlak', hoogte = 'h-14 sm:h-24' }: { className?: string; hoogte?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-x-0 -bottom-px overflow-hidden ${hoogte} ${className}`}>
       <Golf className="absolute h-full w-[200%] animate-golf-traag fill-current opacity-35" />

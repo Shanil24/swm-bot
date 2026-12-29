@@ -1,25 +1,22 @@
 import { createContext, useContext } from 'react'
 import type { Antwoord } from '../lib/api'
-import type { Taal } from './teksten'
-
-export type Bericht = {
-  id: number
-  van: 'bot' | 'gebruiker'
-  tekst: string
-  taal: Taal
-  tijd: Date
-  resultaat?: Antwoord
-  /** De vraag die mislukte, zodat de bezoeker opnieuw kan proberen. */
-  mislukt?: string
-}
+import type { Gesprek } from './opslag'
 
 export type Chat = {
-  berichten: Bericht[]
+  gesprekken: Gesprek[]
+  /** Het geopende gesprek, of undefined bij een nieuw gesprek. */
+  gesprek: Gesprek | undefined
+  /** Wacht het geopende gesprek op een antwoord? */
   bezig: boolean
+  bewaard: boolean
+  /** Laatste voorspelling, voor Model Insights. Blijft alleen in het geheugen. */
   laatste: Antwoord | null
   stuur: (vraag: string) => void
-  opnieuw: (bericht: Bericht) => void
-  herstart: () => void
+  opnieuw: () => void
+  open: (id: string | null) => void
+  hernoem: (id: string, titel: string) => void
+  verwijder: (id: string) => void
+  wisAlles: () => void
   dockOpen: boolean
   zetDockOpen: (open: boolean) => void
   heroZichtbaar: boolean

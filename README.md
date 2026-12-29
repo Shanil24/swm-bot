@@ -10,11 +10,16 @@ vragen in het Sranan Tongo, en antwoordt in het Nederlands of Engels.
 - [EISEN.md](EISEN.md): per eis waar die in de code zit en hoe je hem demonstreert.
 
 **Dit is geen officiële website van SWM.** De antwoorden zijn illustratief. De bot heeft geen toegang tot
-klantgegevens, onthoudt geen eerdere vragen en slaat niets op.
+klantgegevens en gebruikt geen eerdere vragen. De server slaat niets op; gesprekken staan alleen in de browser van de
+bezoeker.
+
+Online: [swmconnect.vercel.app](https://swmconnect.vercel.app) (website, Vercel) en
+[swm-waterassistent-api.onrender.com/docs](https://swm-waterassistent-api.onrender.com/docs) (API, Render). Na 15 minuten zonder
+bezoek slaapt de gratis server. Het eerste antwoord kan dan ongeveer een minuut duren.
 
 | Onderdeel | Technologie |
 | --- | --- |
-| Frontend | React, TypeScript, TanStack Router, Tailwind CSS, Framer Motion, Lucide, Recharts, Vite |
+| Frontend | React, TypeScript, TanStack Router, Tailwind CSS, Framer Motion, react-i18next, Lucide, Recharts, Vite |
 | Backend | Python, FastAPI |
 | Machine learning | scikit-learn (TF-IDF en Logistic Regression), pandas, NumPy, Joblib |
 
@@ -67,6 +72,20 @@ de website.
 
 Experimenteren met de drempel in PowerShell: `$env:SWM_THRESHOLD = "0.6"` en daarna de backend starten.
 
+## Website: geschiedenis, talen en thema
+
+**Gespreksgeschiedenis (LocalStorage).** `src/chat/gesprekken.ts` beheert alle gesprekken. Elke wijziging werkt het scherm bij en wordt
+één keer opgeslagen. `src/chat/opslag.ts` leest en schrijft: kapotte data wordt overgeslagen, er blijven maximaal 30 gesprekken van
+100 berichten bewaard, en bij een volle opslag verdwijnt het oudste gesprek. E-mailadressen, lange nummers en tekst na "wachtwoord is" worden
+voor het opslaan vervangen door •••. Dat is een vangnet en herkent niet alles. Naar de server gaan alleen de losse vraag en de taal.
+
+**Talen.** Alle schermteksten staan in `src/i18n/nl.ts` en `en.ts`. Een ontbrekende vertaling geeft een fout bij `pnpm typecheck`.
+De keuze staat in LocalStorage; een eerste bezoek is Nederlands.
+
+**Thema.** Alle kleuren hebben een naam in `src/styles.css` (`vlak`, `kaart`, `inkt`, `accent`). De class `dark` op `<html>` geeft die
+namen andere waarden. Een klein script in `index.html` zet het thema vóór het tekenen. Zonder eigen keuze volgt de website het
+besturingssysteem.
+
 ## Projectstructuur
 
 ```
@@ -85,7 +104,9 @@ backend/
                 vorige_versie/ bevat het vorige model met zijn cijfers
   tests/
 frontend/
-  src/chat/     chatbot; teksten.ts bevat de schermteksten
+  src/chat/     chatbot, gespreksgeschiedenis en opslag
+  src/i18n/     vertalingen Nederlands en Engels
+  src/lib/      API-client, thema en veilige toegang tot LocalStorage
   src/pages/    landingspagina en Model Insights
   public/images/CREDITS.md   bronnen en licenties van de beelden
 ```
@@ -100,7 +121,8 @@ frontend/
 | `GET /model/confusion-matrix` | Confusion matrix |
 | `GET /model/intents` | De zes intents met hun antwoorden per taal |
 
-Voorbeeld van `POST /predict` met `{"vraag": "Er komt geen water uit mijn kraan."}` (tekst en kansen afgekort).
+Voorbeeld van `POST /predict` met `{"vraag": "Er komt geen water uit mijn kraan.", "taal": "nl"}` (tekst en kansen afgekort). `taal` is
+optioneel: `nl` of `en`. Zonder `taal` antwoordt de bot in de taal van de vraag.
 
 ```json
 {
@@ -196,15 +218,17 @@ Er wordt niets vertaald en er zijn geen regels per zoekwoord. Hetzelfde model tr
 door elkaar. Het leert dus dat "watermeter aflezen" en "meter reading" allebei bij de intent `meterstand` horen. Daarom werken ook
 gemengde zinnen, zoals "How do I pay mijn waterrekening?".
 
-Een tweede, klein model (ook TF-IDF en Logistic Regression) bepaalt alleen in welke taal het antwoord komt. Het
-verandert de intent niet. Sranan Tongo telt mee als Nederlands. De regel:
+De website stuurt de gekozen taal (NL of EN) mee en krijgt het antwoord altijd in die taal. Die keuze verandert de intent niet.
+
+Zonder keuze, zoals in de terminal of bij rechtstreeks gebruik van de API, bepaalt een klein model (ook TF-IDF en Logistic
+Regression) de taal van het antwoord. Sranan Tongo telt mee als Nederlands. De regel:
 
 | Situatie | Taal van het antwoord |
 | --- | --- |
 | Herkenning minstens 70% zeker | De herkende taal |
 | Herkenning minder zeker | Nederlands |
 
-Er is geen taalknop in de chat. De bot gebruikt ook geen taalmodel met een prompt; deze regel staat in `app/taal.py`.
+De bot gebruikt geen taalmodel met een prompt; deze regel staat in `app/taal.py`.
 
 ### 6. Confusion matrix en metrics
 
@@ -247,7 +271,7 @@ als nieuwe aansluiting of storing ziet.
 
 **Met de drempel van 0,5** beantwoordt de bot 91 van de 107 testvragen. Daarvan zijn er 88 goed.
 
-**Taalherkenning:** 106 van de 107 testvragen krijgen antwoord in de juiste taal.
+**Taalherkenning (zonder gekozen taal):** 106 van de 107 testvragen krijgen antwoord in de juiste taal.
 
 **Gemengde zinnen:** bij alle 18 vragen in `gemengd.csv` kiest het model de juiste intent.
 
@@ -324,8 +348,8 @@ trainingsdata gemaakt, maar de tegenvallende testresultaten waren de aanleiding 
 - Algemene vragen zonder onderwerp, zoals "Kunt u mij helpen?" en "Hoeveel kost dat?", worden als off-topic gezien.
 - Korte meldingen gaan nog fout: "meter stuk" en "report a faulty meter" worden als meterstand gezien, en "Mijn waterleiding doet
   het niet" als nieuwe aansluiting.
-- De website zelf en de pagina's van swm.sr zijn Nederlandstalig. Alleen de antwoorden van de assistent zijn tweetalig. Bij heel korte Engelse
-  invoer kan de taal onduidelijk zijn; dan volgt een Nederlands antwoord.
+- De pagina's van swm.sr waar de antwoorden naar verwijzen, zijn Nederlandstalig.
+- Gesprekken staan onversleuteld in de browser. Op een gedeelde computer kan een ander ze lezen, tenzij de bezoeker ze wist.
 - De dataset bevat oefenvragen, geen echte klantvragen.
 - Een vraag over twee onderwerpen krijgt maar één antwoord.
 - Het SWM-logo is eigendom van SWM. Vraag toestemming voordat de website openbaar wordt gemaakt.

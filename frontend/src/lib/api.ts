@@ -1,19 +1,11 @@
-import type { Taal } from '../chat/teksten'
+import type { FoutCode, Link } from '../chat/opslag'
+import type { Taal } from '../i18n'
 
 const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://127.0.0.1:8000'
 /** Ruim, omdat een gratis server na stilte ongeveer een minuut nodig heeft om te starten. */
 const MAX_WACHTTIJD = 90_000
 
 export type Intent = 'meterstand' | 'rekening' | 'storing' | 'verhuizing' | 'nieuwe_aansluiting' | 'begroeting'
-
-export const INTENT_NAAM: Record<Intent, string> = {
-  meterstand: 'Meterstand',
-  rekening: 'Rekening',
-  storing: 'Storing',
-  verhuizing: 'Verhuizing',
-  nieuwe_aansluiting: 'Nieuwe aansluiting',
-  begroeting: 'Begroeting',
-}
 
 export type Antwoord = {
   antwoord: string
@@ -27,7 +19,7 @@ export type Antwoord = {
   /** Duidelijk geen SWM-vraag: uitleg wat de assistent wel kan. */
   buiten_onderwerp: boolean
   kans_off_topic: number
-  links: { url: string; label: string }[]
+  links: Link[]
 }
 
 export type Meting = {
@@ -130,13 +122,23 @@ export type Metrics = Pick<Meting, 'accuracy' | 'precision' | 'recall' | 'f1' | 
     onduidelijk: { aantal: number; doorverwezen: number; off_topic: number }
     praktijkvragen: { vraag: string; taal: Taal; verwacht: Intent | 'buiten_onderwerp' | 'onduidelijk'; uitkomst: Uitkomst }[]
   }
-  succescriteria: { naam: string; taal: Taal; waarde: number; eis: number; behaald: boolean; toelichting: string }[]
+  succescriteria: {
+    sleutel: 'accuracy' | 'storing' | 'buiten'
+    taal: Taal
+    waarde: number
+    eis: number
+    behaald: boolean
+    goed: number
+    aantal: number
+    goed_alle?: number
+    aantal_alle?: number
+  }[]
 }
 
-/** Een fout die we aan de bezoeker kunnen laten zien. Zonder code komt de tekst uit de backend. */
+/** Het scherm vertaalt de code. Alleen bij 'invoer' is de tekst van de backend voor de bezoeker bedoeld. */
 export class ApiFout extends Error {
-  readonly code: 'onbereikbaar' | 'mislukt' | undefined
-  constructor(tekst: string, code?: 'onbereikbaar' | 'mislukt') {
+  readonly code: FoutCode
+  constructor(code: FoutCode, tekst = '') {
     super(tekst)
     this.code = code
   }
@@ -148,14 +150,12 @@ async function haal<T>(pad: string, init: RequestInit & { signal: AbortSignal })
     r = await fetch(API_URL + pad, { ...init, signal: AbortSignal.any([init.signal, AbortSignal.timeout(MAX_WACHTTIJD)]) })
   } catch (e) {
     if (init.signal.aborted) throw e
-    throw new ApiFout('Ik kan de server nu niet bereiken. Controleer of de backend draait en probeer het opnieuw.', 'onbereikbaar')
+    throw new ApiFout('onbereikbaar')
   }
   const data: unknown = await r.json().catch(() => null)
   if (!r.ok || data === null) {
     const { fout, code } = (data ?? {}) as { fout?: unknown; code?: unknown }
-    // Alleen een fout in de vraag zelf is voor de klant bedoeld. Technische fouten krijgen een algemene tekst.
-    if (typeof fout === 'string' && code === 'invoer') throw new ApiFout(fout)
-    throw new ApiFout(typeof fout === 'string' ? fout : 'Er ging iets mis. Probeer het later opnieuw.', 'mislukt')
+    throw typeof fout === 'string' && code === 'invoer' ? new ApiFout('invoer', fout) : new ApiFout('mislukt')
   }
   return data as T
 }
@@ -163,15 +163,13 @@ async function haal<T>(pad: string, init: RequestInit & { signal: AbortSignal })
 /** Laat een slapende server alvast starten terwijl de bezoeker de pagina bekijkt. Mislukt dit, dan is dat geen probleem. */
 export const maakWakker = () => void fetch(API_URL + '/health').catch(() => undefined)
 
-export const voorspel = (vraag: string, signal: AbortSignal) =>
+/** Alleen deze ene vraag en de gewenste taal van het antwoord gaan naar de server, nooit eerdere berichten. */
+export const voorspel = (vraag: string, taal: Taal, signal: AbortSignal) =>
   haal<Antwoord>('/predict', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ vraag }),
+    body: JSON.stringify({ vraag, taal }),
     signal,
   })
 
 export const haalMetrics = (signal: AbortSignal) => haal<Metrics>('/model/metrics', { signal })
-
-export const procent = (n: number, cijfers = 0) =>
-  n.toLocaleString('nl-NL', { style: 'percent', maximumFractionDigits: cijfers })

@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/manrope';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
   --color-swm-950: #04203b;
@@ -14,8 +16,23 @@
   --color-aqua-700: #0a6f79;
   --color-aqua-500: #0e9aa7;
   --color-aqua-300: #74e0e2;
+  /* Themakleuren. Hieronder staat licht; .dark geeft dezelfde namen een andere waarde. Onderdelen gebruiken alleen deze namen. */
+  --color-vlak: #ffffff;        /* achtergrond van de pagina */
+  --color-zacht: #f2f6fa;       /* zacht vlak: kaarten en secties */
+  --color-kaart: #ffffff;       /* ligt boven op een vlak: chatvenster, chips, dialoog */
+  --color-bubbel: #eff8fe;      /* bericht van de assistent */
+  --color-lijn: #d8e6f1;
+  --color-lijn-sterk: #b5dcf6;
+  --color-accent: #055796;      /* links en tussenkoppen */
   --color-inkt: #0c2740;
   --color-inkt-zacht: #48627a;
+  --color-goed: #065f46;
+  --color-goed-vlak: #d1fae5;
+  --color-fout: #991b1b;
+  --color-fout-vlak: #fef2f2;
+  --color-grafiek-1: #0066b0;
+  --color-grafiek-2: #12a5a0;
+  --color-matrix: #0066b0;
   --shadow-water-diep: 0 30px 60px -18px rgb(4 50 95 / 0.45), 0 8px 20px -8px rgb(4 50 95 / 0.25);
   --inset-shadow-foto: inset 0 0 36px rgb(4 32 59 / 0.35);
   --shadow-water: 0 24px 60px -24px rgb(4 50 95 / 0.35);
@@ -32,9 +49,38 @@
   }
 }
 
+.dark {
+  color-scheme: dark;
+  --color-vlak: #071a2e;
+  --color-zacht: #0d2740;
+  --color-kaart: #12314f;
+  --color-bubbel: #1b4066;
+  --color-lijn: #1f4263;
+  --color-lijn-sterk: #2f5b84;
+  --color-accent: #7fd3ec;
+  --color-inkt: #e8f1f9;
+  --color-inkt-zacht: #a9c1d6;
+  --color-goed: #7fe3bd;
+  --color-goed-vlak: #12443f;
+  --color-fout: #ffb4b4;
+  --color-fout-vlak: #4a2130;
+  --color-grafiek-1: #4a86f0;
+  --color-grafiek-2: #17ab93;
+  --color-matrix: #1a76c4;
+}
+
+/* Alleen tijdens het wisselen van thema (zie src/lib/thema.ts). Tekstkleur loopt via overerving van body mee. */
+@media (prefers-reduced-motion: no-preference) {
+  .thema-wissel,
+  .thema-wissel *:not(.themaknop, .themaknop *) {
+    transition: background-color 0.45s ease, border-color 0.45s ease, fill 0.45s ease, stroke 0.45s ease, box-shadow 0.45s ease !important;
+  }
+  .thema-wissel body { transition: background-color 0.45s ease, color 0.45s ease !important; }
+}
+
 @layer base {
   html { scroll-behavior: smooth; scrollbar-gutter: stable; }
-  body { @apply bg-white font-sans text-inkt antialiased; }
+  body { @apply bg-vlak font-sans text-inkt antialiased; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   section[id] { scroll-margin-top: 5rem; }
@@ -177,6 +223,13 @@
   0%, 70% { transform: scale(0.2); opacity: 0; }
   80% { opacity: 1; }
   to { transform: scale(1.25); opacity: 0; }
+}
+
+/* Sterren in de themaknop. */
+.themaknop .ster { animation: fonkel 3.5s ease-in-out infinite alternate; }
+@keyframes fonkel {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

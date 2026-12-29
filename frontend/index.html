@@ -3,10 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Digitale waterassistent voor SWM. Educatief schoolproject van UNASAT." />
+    <meta name="description" content="Snel antwoord op vragen over uw waterrekening, meterstand, storing, verhuizing of aansluiting. Demonstratieproject van UNASAT, geen officiële SWM-website." />
     <meta name="theme-color" content="#04203b" />
     <link rel="icon" href="/favicon.png" />
-    <title>SWM Waterassistent</title>
+    <script>
+      // Zet het thema vóór het tekenen, zodat het verkeerde thema niet opflitst. De rest staat in src/lib/thema.ts.
+      ;(function () {
+        var keuze = null
+        try { keuze = localStorage.getItem('swm.thema') } catch (e) { /* opslag geblokkeerd */ }
+        if (keuze ? keuze === 'donker' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark')
+      })()
+    </script>
+    <meta property="og:title" content="SWM Waterassistent | Uw waterzaken, eenvoudig geregeld" />
+    <meta property="og:description" content="Snel antwoord. Altijd binnen bereik. Demonstratieproject van UNASAT, geen officiële SWM-website." />
+    <title>SWM Waterassistent | Uw waterzaken, eenvoudig geregeld</title>
   </head>
   <body>
     <div id="root"></div>

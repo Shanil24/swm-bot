@@ -1,78 +1,71 @@
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
+import { huidigeTaal } from '../i18n'
 import { ApiFout, voorspel, type Antwoord } from '../lib/api'
-import { ChatContext, type Bericht } from './context'
-import { BERICHT, VENSTER, type Taal } from './teksten'
+import { ChatContext } from './context'
+import * as opslag from './gesprekken'
 
-let volgendId = 0
-const maak = (b: Omit<Bericht, 'id' | 'tijd'>): Bericht => ({ ...b, id: volgendId++, tijd: new Date() })
-const welkom = () => maak({ van: 'bot', tekst: VENSTER.welkom, taal: 'nl' })
-
-/** Berichten staan alleen in het geheugen van deze pagina. Elke vraag gaat los naar de API. */
+/** Verbindt de opgeslagen gesprekken met de API. Elke vraag gaat los naar de server; eerdere berichten blijven in de browser. */
 export function ChatProvider({ children }: { children: ReactNode }) {
-  const [berichten, zetBerichten] = useState<Bericht[]>(() => [welkom()])
-  const [bezig, zetBezig] = useState(false)
+  const { gesprekken, actief, bewaard } = opslag.useGesprekken()
+  const [wachtend, zetWachtend] = useState<string[]>([])
   const [laatste, zetLaatste] = useState<Antwoord | null>(null)
   const [dockOpen, zetDockOpen] = useState(false)
   const [heroZichtbaar, zetHeroZichtbaar] = useState(false)
   const [contactZichtbaar, zetContactZichtbaar] = useState(false)
-  // De backend herkent de taal per vraag. Dit is de taal van het laatste antwoord, alleen voor foutmeldingen.
-  const taal = useRef<Taal>('nl')
-  const lopend = useRef<AbortController | null>(null)
+  /** Lopende vragen per gesprek. Zo kan de bezoeker wisselen terwijl een antwoord onderweg is. */
+  const lopend = useRef(new Map<string, AbortController>())
 
-  const verwerk = useCallback(async (vraag: string) => {
+  const stop = useCallback((id: string) => {
+    lopend.current.get(id)?.abort()
+    lopend.current.delete(id)
+    zetWachtend((w) => w.filter((x) => x !== id))
+  }, [])
+
+  const verwerk = useCallback(async (id: string, vraag: string) => {
     const controller = new AbortController()
-    lopend.current = controller
-    zetBezig(true)
+    const taal = huidigeTaal()
+    lopend.current.set(id, controller)
+    zetWachtend((w) => [...w, id])
     try {
-      const resultaat = await voorspel(vraag, controller.signal)
+      const r = await voorspel(vraag, taal, controller.signal)
       if (controller.signal.aborted) return
-      zetLaatste(resultaat)
-      taal.current = resultaat.taal
-      zetBerichten((b) => [...b, maak({ van: 'bot', tekst: resultaat.antwoord, taal: resultaat.taal, resultaat })])
+      zetLaatste(r)
+      opslag.voegToe(id, { van: 'bot', tekst: r.antwoord, taal: r.taal, ...(r.links.length > 0 && { links: r.links }) })
     } catch (e) {
       if (controller.signal.aborted) return
-      const t = BERICHT[taal.current]
-      const tekst = e instanceof ApiFout ? (e.code ? t[e.code] : e.message) : t.mislukt
-      zetBerichten((b) => [...b, maak({ van: 'bot', tekst, taal: taal.current, mislukt: vraag })])
+      const fout = e instanceof ApiFout ? e : new ApiFout('mislukt')
+      opslag.voegToe(id, { van: 'bot', tekst: fout.message, taal, fout: fout.code })
     }
-    lopend.current = null
-    zetBezig(false)
-  }, [])
+    stop(id)
+  }, [stop])
 
-  const stuur = useCallback(
-    (ruw: string) => {
-      const vraag = ruw.trim()
-      if (!vraag || lopend.current) return
-      zetBerichten((b) => [...b, maak({ van: 'gebruiker', tekst: vraag, taal: taal.current })])
-      void verwerk(vraag)
-    },
-    [verwerk],
-  )
+  const stuur = useCallback((ruw: string) => {
+    const vraag = ruw.trim()
+    const { actief: nu } = opslag.leesStaat()
+    if (!vraag || (nu && lopend.current.has(nu))) return
+    void verwerk(opslag.voegVraagToe({ tekst: vraag, taal: huidigeTaal() }), vraag)
+  }, [verwerk])
 
-  const opnieuw = useCallback(
-    (bericht: Bericht) => {
-      if (!bericht.mislukt || lopend.current) return
-      zetBerichten((b) => b.filter((x) => x.id !== bericht.id))
-      void verwerk(bericht.mislukt)
-    },
-    [verwerk],
-  )
+  const opnieuw = useCallback(() => {
+    const { actief: nu } = opslag.leesStaat()
+    if (!nu || lopend.current.has(nu)) return
+    const vraag = opslag.laatsteVraag(nu)
+    if (vraag) void verwerk(nu, vraag)
+  }, [verwerk])
 
-  const herstart = useCallback(() => {
-    lopend.current?.abort()
-    lopend.current = null
-    zetBezig(false)
-    zetLaatste(null)
-    taal.current = 'nl'
-    zetBerichten([welkom()])
-  }, [])
+  const verwijder = useCallback((id: string) => { stop(id); opslag.verwijder(id) }, [stop])
+  const wisAlles = useCallback(() => {
+    [...lopend.current.keys()].forEach(stop)
+    opslag.wisAlles()
+  }, [stop])
 
   const waarde = useMemo(
     () => ({
-      berichten, bezig, laatste, stuur, opnieuw, herstart, dockOpen, zetDockOpen, heroZichtbaar, zetHeroZichtbaar,
-      contactZichtbaar, zetContactZichtbaar,
+      gesprekken, bewaard, laatste, gesprek: gesprekken.find((g) => g.id === actief), bezig: actief !== null && wachtend.includes(actief),
+      stuur, opnieuw, open: opslag.open, hernoem: opslag.hernoem, verwijder, wisAlles,
+      dockOpen, zetDockOpen, heroZichtbaar, zetHeroZichtbaar, contactZichtbaar, zetContactZichtbaar,
     }),
-    [berichten, bezig, laatste, stuur, opnieuw, herstart, dockOpen, heroZichtbaar, contactZichtbaar],
+    [gesprekken, actief, bewaard, wachtend, laatste, stuur, opnieuw, verwijder, wisAlles, dockOpen, heroZichtbaar, contactZichtbaar],
   )
   return <ChatContext.Provider value={waarde}>{children}</ChatContext.Provider>
 }

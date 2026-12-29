@@ -1,26 +1,28 @@
 import { motion } from 'framer-motion'
 import { Check, MessageCircle, RefreshCw, X } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useChat } from '../chat/context'
 import { Golf, Golven } from '../components/Golven'
 import { Verschijn } from '../components/Verschijn'
-import type { Taal } from '../chat/teksten'
-import { ApiFout, haalMetrics, INTENT_NAAM, procent, type Antwoord, type Intent, type Meting, type Metrics, type Uitkomst } from '../lib/api'
+import { getal, procent, TALEN, type Taal } from '../i18n'
+import { ApiFout, haalMetrics, type Antwoord, type Intent, type Meting, type Metrics, type Uitkomst } from '../lib/api'
 
-const BLAUW = '#0066b0'
-const AQUA = '#12a5a0'
-const TAAL_NAAM: Record<Taal, string> = { nl: 'Nederlands', en: 'Engels' }
-const TALEN = ['nl', 'en'] as const
+/** Naam van een intent in de gekozen taal; klein geschreven voor midden in een zin. */
+function useIntentNaam() {
+  const { t } = useTranslation()
+  return { naam: (i: Intent) => t(`intent.${i}`), klein: (i: Intent) => t(`intent.${i}`).toLowerCase() }
+}
 
 function useMetrics() {
   const [poging, zetPoging] = useState(0)
-  const [staat, zetStaat] = useState<{ data?: Metrics; fout?: string }>({})
+  const [staat, zetStaat] = useState<{ data?: Metrics; fout?: 'onbereikbaar' | 'mislukt' }>({})
   useEffect(() => {
     const c = new AbortController()
     haalMetrics(c.signal).then(
       (data) => zetStaat({ data }),
-      (e: unknown) => !c.signal.aborted && zetStaat({ fout: e instanceof ApiFout ? e.message : 'Er ging iets mis.' }),
+      (e: unknown) => !c.signal.aborted && zetStaat({ fout: e instanceof ApiFout && e.code === 'onbereikbaar' ? 'onbereikbaar' : 'mislukt' }),
     )
     return () => c.abort()
   }, [poging])
@@ -67,7 +69,7 @@ function Staven({ rijen, max, toon }: { rijen: { naam: string; waarde: number }[
           <dd className="flex items-center gap-3">
             <motion.span
               aria-hidden
-              className="block h-4 rounded-r-[4px] bg-swm-600"
+              className="block h-4 rounded-r-[4px] bg-grafiek-1"
               initial={{ width: 0 }}
               whileInView={{ width: `${(r.waarde / max) * 78}%` }}
               viewport={{ once: true }}
@@ -82,19 +84,20 @@ function Staven({ rijen, max, toon }: { rijen: { naam: string; waarde: number }[
 }
 
 function Criteria({ m, taal }: { m: Metrics; taal: Taal }) {
+  const { t } = useTranslation()
   return (
     <ul className="grid gap-x-12 lg:grid-cols-3">
       {m.succescriteria.filter((c) => c.taal === taal).map((c) => (
-        <li key={c.naam} className="flex gap-4 border-b border-swm-100 py-5">
-          <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-full ${c.behaald ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
+        <li key={c.sleutel} className="flex gap-4 border-b border-lijn py-5">
+          <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-full ${c.behaald ? 'bg-goed-vlak text-goed' : 'bg-fout-vlak text-fout'}`}>
             {c.behaald ? <Check size={18} aria-hidden /> : <X size={18} aria-hidden />}
           </span>
           <div>
-            <p className="font-bold">{c.naam}</p>
+            <p className="font-bold">{t(`insights.eisen.${c.sleutel}.naam`)}</p>
             <p className="mt-0.5">
-              <strong>{procent(c.waarde, 1)}</strong>, eis minimaal {procent(c.eis)}: {c.behaald ? 'behaald' : 'niet behaald'}
+              <strong>{procent(c.waarde, 1)}</strong>, {t(c.behaald ? 'insights.eisen.behaald' : 'insights.eisen.nietBehaald', { eis: procent(c.eis) })}
             </p>
-            <p className="mt-0.5 text-sm text-inkt-zacht">{c.toelichting}</p>
+            <p className="mt-0.5 text-sm text-inkt-zacht">{t(`insights.eisen.${c.sleutel}.uitleg`, { goed: c.goed, aantal: c.aantal, goedAlle: c.goed_alle, aantalAlle: c.aantal_alle })}</p>
           </div>
         </li>
       ))}
@@ -105,35 +108,37 @@ function Criteria({ m, taal }: { m: Metrics; taal: Taal }) {
 type Keuze = Taal | 'alle'
 
 function TaalFilter({ keuze, kies }: { keuze: Keuze; kies: (k: Keuze) => void }) {
+  const { t } = useTranslation()
   return (
-    <div role="group" aria-label="Taal van de testvragen" className="flex w-fit gap-1 rounded-full bg-swm-50 p-1.5">
+    <div role="group" aria-label={t('insights.filter')} className="flex w-fit gap-1 rounded-full bg-zacht p-1.5">
       {(['alle', ...TALEN] as const).map((k) => (
         <button
           key={k}
           type="button"
           aria-pressed={keuze === k}
           onClick={() => kies(k)}
-          className={`min-h-10 rounded-full px-3 text-sm sm:px-5 font-bold transition ${keuze === k ? 'bg-white text-swm-700 shadow-sm' : 'text-inkt-zacht hover:text-swm-700'}`}
+          className={`min-h-10 rounded-full px-3 text-sm sm:px-5 font-bold transition ${keuze === k ? 'bg-kaart text-accent shadow-sm' : 'text-inkt-zacht hover:text-accent'}`}
         >
-          {k === 'alle' ? 'Beide talen' : TAAL_NAAM[k]}
+          {k === 'alle' ? t('insights.beideTalen') : t(`taal.${k}`)}
         </button>
       ))}
     </div>
   )
 }
 
-const UITKOMST = { buiten_onderwerp: 'Herkend als off-topic', onbekend: 'Doorverwezen' }
+const UITKOMST = { buiten_onderwerp: 'insights.buiten.herkend', onbekend: 'insights.doorverwezen' } as const
 
 /** Onbekende vragen: geen SWM-antwoord geven is hier goed. */
 function Buiten({ m, taal }: { m: Metrics; taal: Taal }) {
+  const { t } = useTranslation()
   return (
     <ul>
       {m.buiten_onderwerp.filter((b) => b.taal === taal).map((b) => (
-        <li key={b.vraag} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 border-b border-swm-100 py-3 sm:flex-nowrap">
+        <li key={b.vraag} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 border-b border-lijn py-3 sm:flex-nowrap">
           <span lang={taal}>{b.vraag}</span>
-          <span className={`flex shrink-0 items-center gap-1.5 text-sm font-bold ${b.beantwoord ? 'text-red-800' : 'text-emerald-800'}`}>
+          <span className={`flex shrink-0 items-center gap-1.5 text-sm font-bold ${b.beantwoord ? 'text-fout' : 'text-goed'}`}>
             {!b.beantwoord ? <Check size={16} aria-hidden /> : <X size={16} aria-hidden />}
-            {b.uitkomst === 'buiten_onderwerp' || b.uitkomst === 'onbekend' ? UITKOMST[b.uitkomst] : `Toch beantwoord (${procent(b.confidence)})`}
+            {b.uitkomst === 'buiten_onderwerp' || b.uitkomst === 'onbekend' ? t(UITKOMST[b.uitkomst]) : t('insights.buiten.toch', { kans: procent(b.confidence) })}
           </span>
         </li>
       ))}
@@ -141,30 +146,31 @@ function Buiten({ m, taal }: { m: Metrics; taal: Taal }) {
   )
 }
 
-const CATEGORIE = { swm: 'SWM-vraag', begroeting: 'Begroeting', off_topic: 'Off-topic', doorverwezen: 'Doorverwezen' }
-
 function Reacties({ m }: { m: Metrics }) {
+  const { t } = useTranslation()
+  const { klein } = useIntentNaam()
   const { praktijk: p, onduidelijk, praktijkvragen } = m.categorieen
   const fout = praktijkvragen.filter((v) => v.verwacht !== 'onduidelijk' && v.verwacht !== v.uitkomst)
-  const reactie = (u: Uitkomst) => (u in UITKOMST ? UITKOMST[u as keyof typeof UITKOMST] : `Antwoord over ${INTENT_NAAM[u as Intent].toLowerCase()}`)
+  const reactie = (u: Uitkomst) => (u === 'buiten_onderwerp' || u === 'onbekend' ? t(UITKOMST[u]) : t('insights.reacties.antwoordOver', { intent: klein(u) }))
+  const van = (deel: number) => t('insights.van', { deel, totaal: onduidelijk.aantal })
   return (
     <div className="grid gap-14 lg:grid-cols-[1.45fr_1fr]">
       <div className="min-w-0">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[40rem] text-left">
-            <caption className="mb-3 text-left text-sm text-inkt-zacht">Rijen: de soort vraag. Kolommen: de reactie van de assistent.</caption>
+            <caption className="mb-3 text-left text-sm text-inkt-zacht">{t('insights.reacties.tabel')}</caption>
             <thead className="text-sm text-inkt-zacht">
-              <tr className="border-b border-swm-200">
-                <th scope="col" className="py-3 font-semibold">Soort vraag</th>
-                {[...p.matrix.kolommen.map((k) => CATEGORIE[k]), 'Precision', 'Recall', 'F1-score'].map((k) => (
+              <tr className="border-b border-lijn-sterk">
+                <th scope="col" className="py-3 font-semibold">{t('insights.reacties.soort')}</th>
+                {[...p.matrix.kolommen.map((k) => t(`insights.reacties.${k}`)), 'Precision', 'Recall', 'F1-score'].map((k) => (
                   <th key={k} scope="col" className="py-3 pl-4 text-right font-semibold">{k}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="tabular-nums">
               {p.per_categorie.map((c, i) => (
-                <tr key={c.categorie} className="border-b border-swm-100">
-                  <th scope="row" className="py-3.5 font-bold">{CATEGORIE[c.categorie]}</th>
+                <tr key={c.categorie} className="border-b border-lijn">
+                  <th scope="row" className="py-3.5 font-bold">{t(`insights.reacties.${c.categorie}`)}</th>
                   {p.matrix.waarden[i]!.map((x, j) => <td key={j} className={`text-right ${i === j ? 'font-bold' : ''}`}>{x}</td>)}
                   {[c.precision, c.recall, c.f1].map((x, j) => <td key={j} className="text-right">{procent(x, 1)}</td>)}
                 </tr>
@@ -173,10 +179,10 @@ function Reacties({ m }: { m: Metrics }) {
           </table>
         </div>
         <details className="mt-4">
-          <summary className="w-fit cursor-pointer py-2 font-bold text-swm-700">Toon de {fout.length} vragen met een andere reactie</summary>
+          <summary className="w-fit cursor-pointer py-2 font-bold text-accent">{t('insights.reacties.toon', { count: fout.length })}</summary>
           <ul className="mt-2">
             {fout.map((v) => (
-              <li key={v.vraag} className="flex flex-wrap justify-between gap-x-6 border-b border-swm-100 py-3">
+              <li key={v.vraag} className="flex flex-wrap justify-between gap-x-6 border-b border-lijn py-3">
                 <span lang={v.taal}>{v.vraag}</span>
                 <span className="text-sm font-bold">{reactie(v.uitkomst)}</span>
               </li>
@@ -185,12 +191,12 @@ function Reacties({ m }: { m: Metrics }) {
         </details>
       </div>
       <Rijen rijen={[
-        ['Juiste soort reactie', procent(p.accuracy, 1)],
-        ['Onterecht doorverwezen', p.onterecht_doorverwezen],
-        ['Off-topic toch als SWM-vraag beantwoord', p.off_topic_als_swm],
-        ['SWM-vraag gezien als off-topic', p.swm_als_off_topic],
-        ['Onduidelijke vragen doorverwezen', `${onduidelijk.doorverwezen} van ${onduidelijk.aantal}`],
-        ['Onduidelijke vragen gezien als off-topic', `${onduidelijk.off_topic} van ${onduidelijk.aantal}`],
+        [t('insights.reacties.juist'), procent(p.accuracy, 1)],
+        [t('insights.reacties.onterecht'), p.onterecht_doorverwezen],
+        [t('insights.reacties.offAlsSwm'), p.off_topic_als_swm],
+        [t('insights.reacties.swmAlsOff'), p.swm_als_off_topic],
+        [t('insights.reacties.onduidelijkDoor'), van(onduidelijk.doorverwezen)],
+        [t('insights.reacties.onduidelijkOff'), van(onduidelijk.off_topic)],
       ]} />
     </div>
   )
@@ -200,7 +206,7 @@ function Rijen({ rijen, className = '' }: { rijen: [string, ReactNode][]; classN
   return (
     <dl className={className}>
       {rijen.map(([naam, waarde]) => (
-        <div key={naam} className="flex justify-between gap-6 border-b border-swm-100 py-3">
+        <div key={naam} className="flex justify-between gap-6 border-b border-lijn py-3">
           <dt className="text-inkt-zacht">{naam}</dt>
           <dd className={`text-right font-bold ${String(waarde).length < 16 ? 'shrink-0' : ''}`}>{waarde}</dd>
         </div>
@@ -210,6 +216,8 @@ function Rijen({ rijen, className = '' }: { rijen: [string, ReactNode][]; classN
 }
 
 function Matrix({ m }: { m: Pick<Meting, 'confusion_matrix'> }) {
+  const { t } = useTranslation()
+  const { naam, klein } = useIntentNaam()
   const { labels, matrix } = m.confusion_matrix
   const [actief, zetActief] = useState<[number, number] | null>(null)
   const max = Math.max(...matrix.flat(), 1)
@@ -220,21 +228,21 @@ function Matrix({ m }: { m: Pick<Meting, 'confusion_matrix'> }) {
     <div>
       <div className="overflow-x-auto pb-1">
         <table className="w-full min-w-[38rem] table-fixed border-separate border-spacing-[2px] text-center">
-          <caption className="sr-only">Confusion matrix: rijen zijn de werkelijke intent, kolommen de voorspelde intent</caption>
+          <caption className="sr-only">{t('insights.matrix.omschrijving')}</caption>
           <thead>
             <tr>
               <td className="w-36" />
-              <th colSpan={labels.length} scope="colgroup" className="pb-2 text-sm font-semibold text-inkt-zacht">Voorspeld door het model</th>
+              <th colSpan={labels.length} scope="colgroup" className="pb-2 text-sm font-semibold text-inkt-zacht">{t('insights.matrix.voorspeld')}</th>
             </tr>
             <tr>
-              <th className="pr-3 text-right text-sm font-semibold text-inkt-zacht">Werkelijk</th>
-              {labels.map((l) => <th key={l} scope="col" className="px-1 pb-2 align-bottom text-xs font-bold">{INTENT_NAAM[l]}</th>)}
+              <th className="pr-3 text-right text-sm font-semibold text-inkt-zacht">{t('insights.matrix.werkelijk')}</th>
+              {labels.map((l) => <th key={l} scope="col" className="px-1 pb-2 align-bottom text-xs font-bold">{naam(l)}</th>)}
             </tr>
           </thead>
           <tbody>
             {matrix.map((rij, i) => (
               <tr key={labels[i]}>
-                <th scope="row" className="pr-3 text-right text-sm font-bold">{INTENT_NAAM[labels[i]!]}</th>
+                <th scope="row" className="pr-3 text-right text-sm font-bold">{naam(labels[i]!)}</th>
                 {rij.map((x, j) => (
                   <td
                     key={j}
@@ -245,8 +253,8 @@ function Matrix({ m }: { m: Pick<Meting, 'confusion_matrix'> }) {
                     onBlur={() => zetActief(null)}
                     className="h-14 rounded-md text-lg font-bold transition hover:brightness-95"
                     style={{
-                      background: `color-mix(in oklab, ${BLAUW} ${x ? 18 + (x / max) * 82 : 0}%, #eff8fe)`,
-                      color: x / max > 0.45 ? '#fff' : x ? '#0c2740' : '#5b748a',
+                      background: `color-mix(in oklab, var(--color-matrix) ${x ? 18 + (x / max) * 82 : 0}%, var(--color-zacht))`,
+                      color: x / max > 0.45 ? '#fff' : x ? 'var(--color-inkt)' : 'var(--color-inkt-zacht)',
                     }}
                   >
                     {x}
@@ -259,30 +267,34 @@ function Matrix({ m }: { m: Pick<Meting, 'confusion_matrix'> }) {
       </div>
       <p className="mt-4 min-h-12 leading-relaxed text-inkt-zacht" aria-live="polite">
         {n !== undefined
-          ? `${n} ${n === 1 ? 'vraag' : 'vragen'} over ${INTENT_NAAM[labels[r]!].toLowerCase()} voorspeld als ${INTENT_NAAM[labels[k]!].toLowerCase()}${r === k ? ': goed' : n ? ': fout' : ''}.`
+          ? n === 0
+            ? t('insights.matrix.geen', { werkelijk: klein(labels[r]!), voorspeld: klein(labels[k]!) })
+            : t(r === k ? 'insights.matrix.goed' : 'insights.matrix.fout', { count: n, werkelijk: klein(labels[r]!), voorspeld: klein(labels[k]!) })
           : fouten.length
-            ? `Fouten op de testset: ${fouten.map((f) => `${f.x}× ${INTENT_NAAM[f.i].toLowerCase()} gezien als ${INTENT_NAAM[f.j].toLowerCase()}`).join(', ')}.`
-            : 'Geen fouten op de testset.'}
+            ? t('insights.matrix.fouten', { lijst: fouten.map((f) => t('insights.matrix.foutItem', { aantal: f.x, werkelijk: klein(f.i), voorspeld: klein(f.j) })).join(', ') })
+            : t('insights.matrix.geenFouten')}
       </p>
     </div>
   )
 }
 
 function PerIntent({ m }: { m: Pick<Meting, 'per_intent'> }) {
+  const { t } = useTranslation()
+  const { naam } = useIntentNaam()
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[40rem] text-left">
         <thead className="text-sm text-inkt-zacht">
-          <tr className="border-b border-swm-200">
-            {['Intent', 'Precision', 'Recall', 'F1-score', 'False positives', 'False negatives', 'Testvragen'].map((k, i) => (
+          <tr className="border-b border-lijn-sterk">
+            {['Intent', 'Precision', 'Recall', 'F1-score', 'False positives', 'False negatives', t('insights.testvragen')].map((k, i) => (
               <th key={k} scope="col" className={`py-3 font-semibold ${i ? 'pl-5 text-right' : ''}`}>{k}</th>
             ))}
           </tr>
         </thead>
         <tbody className="tabular-nums">
           {m.per_intent.map((p) => (
-            <tr key={p.intent} className="border-b border-swm-100">
-              <th scope="row" className="py-3.5 font-bold">{INTENT_NAAM[p.intent]}</th>
+            <tr key={p.intent} className="border-b border-lijn">
+              <th scope="row" className="py-3.5 font-bold">{naam(p.intent)}</th>
               {[procent(p.precision, 1), procent(p.recall, 1), procent(p.f1, 1), p.false_positives, p.false_negatives, p.aantal].map((x, i) => (
                 <td key={i} className="text-right">{x}</td>
               ))}
@@ -295,68 +307,72 @@ function PerIntent({ m }: { m: Pick<Meting, 'per_intent'> }) {
 }
 
 function Laatste({ laatste }: { laatste: Antwoord | null }) {
+  const { t } = useTranslation()
+  const { naam, klein } = useIntentNaam()
   const { zetDockOpen } = useChat()
   if (!laatste)
     return (
-      <div className="rounded-3xl bg-swm-50 p-8">
-        <p className="text-lg font-bold">Nog geen voorspelling</p>
-        <p className="mt-2 max-w-md text-inkt-zacht">Stel een vraag aan de assistent. U ziet hier dan hoe zeker het model is van elk onderwerp.</p>
+      <div className="rounded-3xl bg-zacht p-8">
+        <p className="text-lg font-bold">{t('insights.laatste.leeg')}</p>
+        <p className="mt-2 max-w-md text-inkt-zacht">{t('insights.laatste.leegUitleg')}</p>
         <button type="button" onClick={() => zetDockOpen(true)} className="knop mt-6 bg-swm-600 text-white hover:bg-swm-800">
-          <MessageCircle size={18} aria-hidden /> Stel een vraag
+          <MessageCircle size={18} aria-hidden /> {t('insights.laatste.vraag')}
         </button>
       </div>
     )
   return (
-    <div className="rounded-3xl bg-swm-50 p-8" aria-live="polite">
+    <div className="rounded-3xl bg-zacht p-8" aria-live="polite">
       <p className="text-5xl font-extrabold tracking-tight">{procent(laatste.confidence, 1)}</p>
       <p className="mt-2 mb-7 text-inkt-zacht">
-        zeker van {INTENT_NAAM[laatste.intent].toLowerCase()}. {laatste.buiten_onderwerp
-          ? `Een tweede model is ${procent(laatste.kans_off_topic)} zeker dat de vraag niet over SWM gaat, dus de assistent legt uit waarmee die wel kan helpen.`
-          : laatste.doorverwezen
-          ? laatste.confidence < laatste.drempel
-            ? `Dat is lager dan de drempel van ${procent(laatste.drempel)}, dus de vraag is doorverwezen.`
-            : `Een tweede model twijfelt of de vraag over SWM gaat (${procent(laatste.kans_off_topic)} van niet), dus de vraag is doorverwezen.`
-          : `Dat haalt de drempel van ${procent(laatste.drempel)}, dus de assistent gaf antwoord.`}{' '}
-        Taal van het antwoord: {TAAL_NAAM[laatste.taal]}.
+        {t('insights.laatste.zeker', { intent: klein(laatste.intent) })}{' '}
+        {laatste.buiten_onderwerp
+          ? t('insights.laatste.buiten', { kans: procent(laatste.kans_off_topic) })
+          : !laatste.doorverwezen
+            ? t('insights.laatste.beantwoord', { drempel: procent(laatste.drempel) })
+            : laatste.confidence < laatste.drempel
+              ? t('insights.laatste.onderDrempel', { drempel: procent(laatste.drempel) })
+              : t('insights.laatste.twijfel', { kans: procent(laatste.kans_off_topic) })}{' '}
+        {t('insights.laatste.taal', { taal: t(`taal.${laatste.taal}`) })}
       </p>
       <Staven
         key={JSON.stringify(laatste.kansen)}
         max={1}
         toon={(n) => procent(n, 1)}
-        rijen={Object.entries(laatste.kansen).map(([i, waarde]) => ({ naam: INTENT_NAAM[i as Intent], waarde }))}
+        rijen={Object.entries(laatste.kansen).map(([i, waarde]) => ({ naam: naam(i as Intent), waarde }))}
       />
     </div>
   )
 }
 
 function DrempelGrafiek({ m }: { m: Metrics }) {
-  const as = { fontSize: 13, fill: '#48627a' }
+  const { t } = useTranslation()
+  const as = { fontSize: 13, fill: 'var(--color-inkt-zacht)' }
   return (
     <>
-      <div className="h-80" role="img" aria-label="Lijngrafiek: een hogere drempel geeft minder antwoorden, maar een groter deel daarvan is goed. De cijfers staan in de tabel hieronder.">
+      <div className="h-80" role="img" aria-label={t('insights.drempel.grafiek')}>
         <ResponsiveContainer>
           <LineChart data={m.training.drempel_analyse} margin={{ top: 28, right: 16, bottom: 4, left: 0 }}>
-            <CartesianGrid stroke="#dfeaf3" vertical={false} />
-            <XAxis dataKey="drempel" type="number" domain={[0.2, 0.9]} ticks={[0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]} tickFormatter={(n: number) => procent(n)} tick={as} stroke="#b9cddd" />
+            <CartesianGrid stroke="var(--color-lijn)" vertical={false} />
+            <XAxis dataKey="drempel" type="number" domain={[0.2, 0.9]} ticks={[0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]} tickFormatter={(n: number) => procent(n)} tick={as} stroke="var(--color-lijn-sterk)" />
             <YAxis domain={[0, 1]} ticks={[0, 0.25, 0.5, 0.75, 1]} tickFormatter={(n: number) => procent(n)} tick={as} axisLine={false} tickLine={false} width={52} />
-            <Tooltip formatter={(n) => procent(Number(n), 1)} labelFormatter={(n) => `Drempel ${procent(Number(n))}`} contentStyle={{ borderRadius: 14, border: '1px solid #d8ecfb', color: '#0c2740' }} itemStyle={{ color: '#0c2740' }} />
-            <Legend verticalAlign="bottom" formatter={(t) => <span className="text-sm text-inkt">{t}</span>} />
-            <ReferenceLine x={m.drempel.waarde} stroke="#48627a" strokeWidth={1.5} strokeDasharray="6 4" label={{ value: `Drempel nu: ${procent(m.drempel.waarde)}`, position: 'top', ...as }} />
-            <Line name="Beantwoord" dataKey="beantwoord" stroke={BLAUW} strokeWidth={2} dot={false} activeDot={{ r: 5, stroke: '#fff', strokeWidth: 2 }} />
-            <Line name="Correct van de antwoorden" dataKey="correct_van_beantwoord" stroke={AQUA} strokeWidth={2} dot={false} activeDot={{ r: 5, stroke: '#fff', strokeWidth: 2 }} />
+            <Tooltip formatter={(n) => procent(Number(n), 1)} labelFormatter={(n) => t('insights.drempel.punt', { waarde: procent(Number(n)) })} contentStyle={{ borderRadius: 14, border: '1px solid var(--color-lijn)', background: 'var(--color-kaart)', color: 'var(--color-inkt)' }} itemStyle={{ color: 'var(--color-inkt)' }} />
+            <Legend verticalAlign="bottom" formatter={(naam) => <span className="text-sm text-inkt">{naam}</span>} />
+            <ReferenceLine x={m.drempel.waarde} stroke="var(--color-inkt-zacht)" strokeWidth={1.5} strokeDasharray="6 4" label={{ value: t('insights.drempel.nu', { waarde: procent(m.drempel.waarde) }), position: 'top', ...as }} />
+            <Line name={t('insights.drempel.beantwoord')} dataKey="beantwoord" stroke="var(--color-grafiek-1)" strokeWidth={2} dot={false} activeDot={{ r: 5, stroke: 'var(--color-vlak)', strokeWidth: 2 }} />
+            <Line name={t('insights.drempel.correct')} dataKey="correct_van_beantwoord" stroke="var(--color-grafiek-2)" strokeWidth={2} dot={false} activeDot={{ r: 5, stroke: 'var(--color-vlak)', strokeWidth: 2 }} />
           </LineChart>
         </ResponsiveContainer>
       </div>
       <details className="mt-4">
-        <summary className="w-fit cursor-pointer py-2 font-bold text-swm-700">Toon als tabel</summary>
+        <summary className="w-fit cursor-pointer py-2 font-bold text-accent">{t('insights.drempel.tabel')}</summary>
         <table className="mt-2 w-full max-w-lg text-right text-sm tabular-nums">
-          <thead className="text-inkt-zacht"><tr><th className="py-2 text-left">Drempel</th><th>Beantwoord</th><th>Correct van de antwoorden</th></tr></thead>
+          <thead className="text-inkt-zacht"><tr><th className="py-2 text-left">{t('insights.drempel.naam')}</th><th>{t('insights.drempel.beantwoord')}</th><th>{t('insights.drempel.correct')}</th></tr></thead>
           <tbody>
             {m.training.drempel_analyse.map((d) => (
-              <tr key={d.drempel} className="border-t border-swm-100">
+              <tr key={d.drempel} className="border-t border-lijn">
                 <td className="py-2 text-left">{procent(d.drempel)}</td>
                 <td>{procent(d.beantwoord, 1)}</td>
-                <td>{d.correct_van_beantwoord === null ? 'geen antwoorden' : procent(d.correct_van_beantwoord, 1)}</td>
+                <td>{d.correct_van_beantwoord === null ? t('insights.drempel.geen') : procent(d.correct_van_beantwoord, 1)}</td>
               </tr>
             ))}
           </tbody>
@@ -367,144 +383,163 @@ function DrempelGrafiek({ m }: { m: Metrics }) {
 }
 
 function Inhoud({ m }: { m: Metrics }) {
+  const { t } = useTranslation()
+  const { naam } = useIntentNaam()
   const { laatste } = useChat()
   const [keuze, kies] = useState<Keuze>('alle')
-  const { training: t, dataset: d, begroeting: b, eigen_vragen: eigen, taalherkenning: herkenning } = m
+  const { training, dataset: d, begroeting: b, eigen_vragen: eigen, taalherkenning: herkenning } = m
+  const { tfidf, cross_validation: cv } = training
   const meting = keuze === 'alle' ? m : m.per_taal[keuze]
-  const cv = t.cross_validation
-  const goedGemengd = m.gemengd.filter((g) => g.voorspeld === g.intent).length
+  const van = (deel: number | string, totaal: number) => t('insights.van', { deel, totaal })
   return (
     <div className="kader grid grid-cols-[minmax(0,1fr)] gap-20 py-16 sm:gap-28 sm:py-24">
-      <Blok titel="Halen we de eisen?" uitleg="Gemeten op vragen die het model tijdens het trainen niet heeft gezien. De testset is niet gebruikt om instellingen te kiezen.">
-        <h3 className="text-lg font-bold text-swm-700">Nederlands: de officiële testvragen van de opdracht</h3>
+      <Blok titel={t('insights.eisen.kop')} uitleg={t('insights.eisen.uitleg')}>
+        <h3 className="text-lg font-bold text-accent">{t('insights.eisen.nl')}</h3>
         <Criteria m={m} taal="nl" />
-        <h3 className="mt-10 text-lg font-bold text-swm-700">Engels: onze uitbreiding, langs dezelfde lat</h3>
+        <h3 className="mt-10 text-lg font-bold text-accent">{t('insights.eisen.en')}</h3>
         <Criteria m={m} taal="en" />
         <p className="mt-8 max-w-3xl leading-relaxed text-inkt-zacht">
-          Extra controle: op {eigen.water.aantal} eigen Nederlandse vragen van de projectgroep, die niet meedoen in de training, is de
-          accuracy <strong className="text-inkt">{procent(eigen.water.accuracy, 1)}</strong>. Van de later toegevoegde vragen is ook 20% apart
-          gehouden: {TALEN.map((k) => `${TAAL_NAAM[k]} ${m.aanvulling[k].goed} van ${m.aanvulling[k].aantal} goed`).join(', ')}. Die tellen niet mee in de cijfers hierboven.
+          <Trans
+            i18nKey="insights.eisen.extra"
+            values={{
+              aantal: eigen.water.aantal, accuracy: procent(eigen.water.accuracy, 1),
+              nlGoed: m.aanvulling.nl.goed, nlAantal: m.aanvulling.nl.aantal, enGoed: m.aanvulling.en.goed, enAantal: m.aanvulling.en.aantal,
+            }}
+            components={{ 1: <strong className="text-inkt" /> }}
+          />
         </p>
       </Blok>
 
       <div>
         <TaalFilter keuze={keuze} kies={kies} />
         <div className="mt-10 grid gap-14 lg:grid-cols-[1.45fr_1fr]">
-          <Blok titel="Confusion matrix" uitleg="Op de diagonaal staan de goede voorspellingen. Alles daarbuiten is een fout.">
+          <Blok titel="Confusion matrix" uitleg={t('insights.matrix.uitleg')}>
             <Matrix key={keuze} m={meting} />
           </Blok>
-          <Blok titel="Twee soorten fouten" uitleg="Voorbeeld voor de intent storing.">
+          <Blok titel={t('insights.fouten.kop')} uitleg={t('insights.fouten.uitleg')}>
             <dl className="grid gap-7">
               <div className="border-l-4 border-swm-600 pl-5">
                 <dt className="text-lg font-bold">False positive</dt>
-                <dd className="mt-1 leading-relaxed text-inkt-zacht">Het model zegt storing, maar de vraag gaat over iets anders. De klant krijgt een verkeerd antwoord. Veel hiervan verlaagt de precision.</dd>
+                <dd className="mt-1 leading-relaxed text-inkt-zacht">{t('insights.fouten.fp')}</dd>
               </div>
               <div className="border-l-4 border-aqua-500 pl-5">
                 <dt className="text-lg font-bold">False negative</dt>
-                <dd className="mt-1 leading-relaxed text-inkt-zacht">De klant meldt een storing, maar het model herkent die niet. De melding wordt gemist. Veel hiervan verlaagt de recall. Daarom is de eis voor recall bij storing het strengst.</dd>
+                <dd className="mt-1 leading-relaxed text-inkt-zacht">{t('insights.fouten.fn')}</dd>
               </div>
             </dl>
           </Blok>
         </div>
-        <Blok className="mt-16" titel="Resultaat per intent" uitleg="De eerste vijf intents zijn verplicht in de opdracht. Begroeting is onze aanvulling.">
+        <Blok className="mt-16" titel={t('insights.perIntent.kop')} uitleg={t('insights.perIntent.uitleg')}>
           <PerIntent m={meting} />
         </Blok>
       </div>
 
       <div className="grid gap-14 lg:grid-cols-2">
-        <Blok titel="Laatste voorspelling" uitleg="De kansen van uw laatste vraag, rechtstreeks uit predict_proba."><Laatste laatste={laatste} /></Blok>
-        <Blok titel="De dataset" uitleg={`${d.totaal} vragen: ${d.per_bron.officieel} officiële, ${d.per_bron.engels} eigen Engelse, ${d.per_bron.begroeting} eigen begroetingen, ${d.per_bron.aanvulling} eigen aanvullingen en ${d.per_bron.buiten_onderwerp} vragen die niet over SWM gaan. Dat is weinig, dus één fout telt zwaar mee in de percentages. Het zijn oefenvragen, geen echte klantvragen.`}>
+        <Blok titel={t('insights.laatste.kop')} uitleg={t('insights.laatste.uitleg')}><Laatste laatste={laatste} /></Blok>
+        <Blok
+          titel={t('insights.dataset.kop')}
+          uitleg={t('insights.dataset.uitleg', {
+            totaal: d.totaal, officieel: d.per_bron.officieel, engels: d.per_bron.engels, begroeting: d.per_bron.begroeting,
+            aanvulling: d.per_bron.aanvulling, buiten: d.per_bron.buiten_onderwerp,
+          })}
+        >
           <Staven
             max={Math.max(...Object.values(d.verdeling))}
             toon={String}
-            rijen={Object.entries(d.verdeling).map(([i, waarde]) => ({ naam: INTENT_NAAM[i as Intent], waarde }))}
+            rijen={Object.entries(d.verdeling).map(([i, waarde]) => ({ naam: naam(i as Intent), waarde }))}
           />
         </Blok>
       </div>
 
-      <Blok titel="Twee talen, één model" uitleg="Hetzelfde model leert Nederlandse en Engelse vragen; er wordt niets vertaald. Een tweede, klein model herkent de taal voor het antwoord. Sranan Tongo telt mee als Nederlands.">
+      <Blok titel={t('insights.talen.kop')} uitleg={t('insights.talen.uitleg')}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[40rem] text-left">
             <thead className="text-sm text-inkt-zacht">
-              <tr className="border-b border-swm-200">
-                {['Taal', 'Trainingsvragen', 'Testvragen', 'Accuracy, vijf waterintents', 'Taal herkend', 'Antwoord in juiste taal'].map((k, i) => (
-                  <th key={k} scope="col" className={`py-3 font-semibold ${i ? 'pl-5 text-right' : ''}`}>{k}</th>
+              <tr className="border-b border-lijn-sterk">
+                {([
+                  'insights.taal', 'insights.talen.training', 'insights.testvragen', 'insights.talen.accuracy', 'insights.talen.herkend', 'insights.talen.juist',
+                ] as const).map((k, i) => (
+                  <th key={k} scope="col" className={`py-3 font-semibold ${i ? 'pl-5 text-right' : ''}`}>{t(k)}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="tabular-nums">
               {TALEN.map((k) => (
-                <tr key={k} className="border-b border-swm-100">
-                  <th scope="row" className="py-3.5 font-bold">{TAAL_NAAM[k]}</th>
-                  <td className="text-right">{t.train_per_taal[k]}</td>
-                  <td className="text-right">{t.test_per_taal[k]}</td>
+                <tr key={k} className="border-b border-lijn">
+                  <th scope="row" className="py-3.5 font-bold">{t(`taal.${k}`)}</th>
+                  <td className="text-right">{training.train_per_taal[k]}</td>
+                  <td className="text-right">{training.test_per_taal[k]}</td>
                   <td className="text-right">{procent(m.per_taal[k].water.accuracy, 1)}</td>
-                  <td className="text-right">{herkenning[k].herkend} van {herkenning[k].aantal}</td>
-                  <td className="text-right">{herkenning[k].antwoord_in_juiste_taal} van {herkenning[k].aantal}</td>
+                  <td className="text-right">{van(herkenning[k].herkend, herkenning[k].aantal)}</td>
+                  <td className="text-right">{van(herkenning[k].antwoord_in_juiste_taal, herkenning[k].aantal)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <details className="mt-6">
-          <summary className="w-fit cursor-pointer py-2 font-bold text-swm-700">
-            Vragen met beide talen door elkaar: {goedGemengd} van {m.gemengd.length} goed
+          <summary className="w-fit cursor-pointer py-2 font-bold text-accent">
+            {t('insights.talen.gemengd', { goed: m.gemengd.filter((g) => g.voorspeld === g.intent).length, aantal: m.gemengd.length })}
           </summary>
           <ul className="mt-2">
             {m.gemengd.map((g) => (
-              <li key={g.vraag} className="flex flex-wrap justify-between gap-x-6 border-b border-swm-100 py-3">
+              <li key={g.vraag} className="flex flex-wrap justify-between gap-x-6 border-b border-lijn py-3">
                 <span>{g.vraag}</span>
-                <span className="text-sm font-bold">{INTENT_NAAM[g.voorspeld]} ({procent(g.confidence)}), antwoord in het {TAAL_NAAM[g.antwoordtaal]}</span>
+                <span className="text-sm font-bold">
+                  {t('insights.talen.gemengdRegel', { intent: naam(g.voorspeld), kans: procent(g.confidence), taal: t(`taal.${g.antwoordtaal}`) })}
+                </span>
               </li>
             ))}
           </ul>
         </details>
       </Blok>
 
-      <Blok titel="Wat doet de drempel?" uitleg="Bij een hogere drempel verwijst de assistent vaker door, maar zijn de gegeven antwoorden vaker goed. Gemeten met cross-validation op de trainingsdata.">
+      <Blok titel={t('insights.drempel.kop')} uitleg={t('insights.drempel.uitleg')}>
         <DrempelGrafiek m={m} />
         <p className="mt-5 text-inkt-zacht">
-          Op de testset geeft de assistent bij {procent(m.drempel.waarde)} antwoord op {m.drempel.test_beantwoord} van de {t.test_aantal} vragen;
-          daarvan zijn er {m.drempel.test_correct_van_beantwoord} goed. Van de andere worden er {m.drempel.test_doorverwezen} doorverwezen en {m.drempel.test_off_topic} als off-topic gezien.
+          {t('insights.drempel.samenvatting', {
+            drempel: procent(m.drempel.waarde), beantwoord: m.drempel.test_beantwoord, aantal: training.test_aantal,
+            correct: m.drempel.test_correct_van_beantwoord, doorverwezen: m.drempel.test_doorverwezen, offTopic: m.drempel.test_off_topic,
+          })}
         </p>
       </Blok>
 
-      <Blok titel="Vragen buiten het onderwerp" uitleg="Deze vragen gaan niet over water en zijn niet gebruikt om te trainen. Herkent een tweede model dat de vraag niet over SWM gaat, dan legt de assistent uit waarmee die wel kan helpen. Bij twijfel verwijst de assistent door.">
+      <Blok titel={t('insights.buiten.kop')} uitleg={t('insights.buiten.uitleg')}>
         <div className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
           {TALEN.map((k) => (
             <div key={k}>
-              <h3 className="mb-2 text-lg font-bold text-swm-700">{TAAL_NAAM[k]}</h3>
+              <h3 className="mb-2 text-lg font-bold text-accent">{t(`taal.${k}`)}</h3>
               <Buiten m={m} taal={k} />
             </div>
           ))}
         </div>
       </Blok>
 
-      <Blok titel="Krijgt elke vraag de juiste soort reactie?" uitleg={`Een aparte praktijktest met ${m.categorieen.praktijk.aantal} zelfgeschreven vragen in het Nederlands en Engels, die niet zijn gebruikt om te trainen.`}>
+      <Blok titel={t('insights.reacties.kop')} uitleg={t('insights.reacties.uitleg', { aantal: m.categorieen.praktijk.aantal })}>
         <Reacties m={m} />
       </Blok>
 
       <div className="grid gap-14 lg:grid-cols-2">
-        <Blok titel="Begroetingen" uitleg="Het model leert begroetingen op dezelfde manier als de andere intents. Ze tellen niet mee voor de eisen.">
+        <Blok titel={t('insights.begroetingen.kop')} uitleg={t('insights.begroetingen.uitleg')}>
           <Rijen rijen={[
-            ['Begroetingen herkend in de testset', `${procent(b.recall, 1)} van ${b.aantal}`],
-            ['Zeker genoeg om te antwoorden', `${b.beantwoord} van ${b.aantal}`],
-            ['Begroetingen gezien als watervraag', b.gezien_als_water],
-            ['Watervraag met “Hallo” of “Hello” ervoor: goede intent', `${b.met_watervraag.goed} van ${b.met_watervraag.aantal}`],
-            ['Watervraag met groet: alleen teruggegroet', b.met_watervraag.beantwoord_als_begroeting],
-            ['Accuracy over alle zes intents en beide talen', procent(m.accuracy, 1)],
+            [t('insights.begroetingen.herkend'), van(procent(b.recall, 1), b.aantal)],
+            [t('insights.begroetingen.zeker'), van(b.beantwoord, b.aantal)],
+            [t('insights.begroetingen.alsWater'), b.gezien_als_water],
+            [t('insights.begroetingen.metWater'), van(b.met_watervraag.goed, b.met_watervraag.aantal)],
+            [t('insights.begroetingen.alleenGroet'), b.met_watervraag.beantwoord_als_begroeting],
+            [t('insights.begroetingen.alles'), procent(m.accuracy, 1)],
           ]} />
         </Blok>
-        <Blok titel="Zo is het model ingesteld" uitleg={`Van ${cv.aantal_configuraties} combinaties scoorden er ${cv.aantal_gelijkwaardig} vrijwel gelijk bij cross-validation. Daaruit is de beste balans gekozen tussen goed antwoorden en onbekende onderwerpen weigeren.`}>
+        <Blok titel={t('insights.model.kop')} uitleg={t('insights.model.uitleg', { aantal: cv.aantal_configuraties, gelijk: cv.aantal_gelijkwaardig })}>
           <Rijen rijen={[
-            ['Algoritme', `${t.algoritme} (C = ${t.C})`],
-            ['Tekst naar getallen', 'TF-IDF'],
-            ['Eenheid', `${t.tfidf.analyzer === 'word' ? 'Woorden' : 'Stukjes van woorden'}, ${t.tfidf.ngram_range.join(' tot ')} ${t.tfidf.analyzer === 'word' ? 'woorden' : 'tekens'} (${t.tfidf.analyzer})`],
-            ['Beste F1 met hele woorden', procent(t.beste_per_analyzer.word, 1)],
-            ['Beste F1 met stukjes van woorden', procent(t.beste_per_analyzer.char_wb, 1)],
-            ['Aantal kenmerken', t.tfidf.aantal_kenmerken.toLocaleString('nl-NL')],
-            ['Drempel', procent(m.drempel.waarde)],
-            ['Random state', t.random_state],
+            [t('insights.model.algoritme'), `${training.algoritme} (C = ${training.C})`],
+            [t('insights.model.tekst'), 'TF-IDF'],
+            [t('insights.model.eenheid'), t(tfidf.analyzer === 'word' ? 'insights.model.woorden' : 'insights.model.stukjes', { van: tfidf.ngram_range[0], tot: tfidf.ngram_range[1], analyzer: tfidf.analyzer })],
+            [t('insights.model.f1Woorden'), procent(training.beste_per_analyzer.word, 1)],
+            [t('insights.model.f1Stukjes'), procent(training.beste_per_analyzer.char_wb, 1)],
+            [t('insights.model.kenmerken'), getal(tfidf.aantal_kenmerken)],
+            [t('insights.drempel.naam'), procent(m.drempel.waarde)],
+            ['Random state', training.random_state],
             ['Cross-validation', `${procent(cv.accuracy, 1)} accuracy (± ${procent(cv.accuracy_spreiding, 1)})`],
           ]} />
         </Blok>
@@ -514,6 +549,7 @@ function Inhoud({ m }: { m: Metrics }) {
 }
 
 export function Insights() {
+  const { t } = useTranslation()
   const { data: m, fout, opnieuw } = useMetrics()
   return (
     <>
@@ -522,7 +558,7 @@ export function Insights() {
           <div>
             <h1 className="text-5xl font-extrabold tracking-[-0.03em] sm:text-7xl">Model Insights</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-swm-100">
-              Hoe goed begrijpt de waterassistent uw vraag? Deze cijfers komen rechtstreeks uit de Python-backend en gaan over het model dat nu antwoordt.
+              {t('insights.intro')}
             </p>
             {m && (
               <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
@@ -534,14 +570,14 @@ export function Insights() {
                 ))}
               </dl>
             )}
-            {m && <p className="mt-4 text-sm text-swm-100">Gemiddeld over alle zes intents en beide talen</p>}
+            {m && <p className="mt-4 text-sm text-swm-100">{t('insights.gemiddeld')}</p>}
           </div>
           {m && (
             <div className="text-center">
               <div className="flex justify-center gap-5">
-                {TALEN.map((k) => <Peilglas key={k} naam={TAAL_NAAM[k]} waarde={m.per_taal[k].water.accuracy} />)}
+                {TALEN.map((k) => <Peilglas key={k} naam={t(`taal.${k}`)} waarde={m.per_taal[k].water.accuracy} />)}
               </div>
-              <p className="mt-6 text-swm-100">Accuracy op de vijf waterintents</p>
+              <p className="mt-6 text-swm-100">{t('insights.accuracyWater')}</p>
             </div>
           )}
         </div>
@@ -549,14 +585,14 @@ export function Insights() {
       </section>
       {m ? <Inhoud m={m} /> : fout ? (
         <div role="alert" className="kader py-24 text-center">
-          <p className="text-2xl font-bold">De cijfers zijn niet beschikbaar</p>
-          <p className="mx-auto mt-3 max-w-md text-inkt-zacht">{fout}</p>
-          <button type="button" onClick={opnieuw} className="knop mt-8 bg-swm-600 text-white hover:bg-swm-800"><RefreshCw size={18} aria-hidden /> Opnieuw proberen</button>
+          <p className="text-2xl font-bold">{t('insights.nietBeschikbaar')}</p>
+          <p className="mx-auto mt-3 max-w-md text-inkt-zacht">{t(`insights.${fout}`)}</p>
+          <button type="button" onClick={opnieuw} className="knop mt-8 bg-swm-600 text-white hover:bg-swm-800"><RefreshCw size={18} aria-hidden /> {t('algemeen.opnieuw')}</button>
         </div>
       ) : (
         <div role="status" className="kader grid gap-5 py-24">
-          <span className="sr-only">Cijfers laden</span>
-          {[60, 100, 85].map((w) => <div key={w} className="h-10 animate-pulse rounded-2xl bg-swm-100" style={{ width: `${w}%` }} />)}
+          <span className="sr-only">{t('insights.laden')}</span>
+          {[60, 100, 85].map((w) => <div key={w} className="h-10 animate-pulse rounded-2xl bg-lijn" style={{ width: `${w}%` }} />)}
         </div>
       )}
     </>
