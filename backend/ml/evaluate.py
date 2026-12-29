@@ -145,8 +145,9 @@ def meet_aanvulling(vragen: pd.DataFrame) -> dict:
 
 def toets_eisen(per_taal: dict, buiten: pd.DataFrame) -> list[dict]:
     """De drie meetbare eisen van de schoolopdracht, per taal."""
-    def eis(naam, taal, goed, aantal, minimaal, toelichting):
-        return {"naam": naam, "taal": taal, "waarde": goed / aantal, "eis": minimaal,
+    def eis(sleutel, naam, taal, goed, aantal, minimaal, toelichting, **extra):
+        # Met sleutel, goed en aantal kan de website de tekst in elke taal zelf opbouwen.
+        return {"sleutel": sleutel, "goed": goed, "aantal": aantal, **extra, "naam": naam, "taal": taal, "waarde": goed / aantal, "eis": minimaal,
                 "behaald": goed / aantal >= minimaal, "toelichting": toelichting}
 
     eisen = []
@@ -156,12 +157,13 @@ def toets_eisen(per_taal: dict, buiten: pd.DataFrame) -> list[dict]:
         geweigerd = buiten[buiten["taal"] == t]["geen_antwoord"]
         eerste5 = int(geweigerd[:5].sum())
         eisen += [
-            eis("Accuracy op de vijf waterintents", t, water["goed"], water["aantal"], 0.8,
+            eis("accuracy", "Accuracy op de vijf waterintents", t, water["goed"], water["aantal"], 0.8,
                 f"{water['goed']} van {water['aantal']} testvragen goed"),
-            eis("Recall van storing op de testset", t, storing["goed"], storing["aantal"], 0.9,
+            eis("storing", "Recall van storing op de testset", t, storing["goed"], storing["aantal"], 0.9,
                 f"{storing['goed']} van {storing['aantal']} storingsvragen herkend"),
-            eis("Vragen buiten het onderwerp niet beantwoord", t, eerste5, 5, 0.8,
-                f"{eerste5} van de eerste 5 vragen; {int(geweigerd.sum())} van alle {len(geweigerd)}"),
+            eis("buiten", "Vragen buiten het onderwerp niet beantwoord", t, eerste5, 5, 0.8,
+                f"{eerste5} van de eerste 5 vragen; {int(geweigerd.sum())} van alle {len(geweigerd)}",
+                goed_alle=int(geweigerd.sum()), aantal_alle=len(geweigerd)),
         ]
     return eisen
 

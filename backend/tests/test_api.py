@@ -216,3 +216,26 @@ def test_cors_alleen_voor_frontend():
     fout = client.get("/health", headers={"Origin": "https://example.com"})
     assert goed.headers["access-control-allow-origin"] == "http://localhost:3000"
     assert "access-control-allow-origin" not in fout.headers
+
+@pytest.mark.parametrize("tekst, intent", [
+    ("Er komt geen water uit mijn kraan.", "storing"),
+    ("Where can I view my water bill?", "rekening"),
+])
+def test_gekozen_taal_bepaalt_het_antwoord_maar_niet_de_intent(tekst, intent):
+    nl, en = (client.post("/predict", json={"vraag": tekst, "taal": t}).json() for t in ("nl", "en"))
+    assert (nl["antwoord"], en["antwoord"]) == (NL[intent], EN[intent])
+    assert (nl["links"], en["links"]) == (links(intent, "nl"), links(intent, "en"))
+    assert nl["kansen"] == en["kansen"]
+
+
+def test_gekozen_taal_geldt_ook_voor_meldingen():
+    def fout(invoer):
+        return client.post("/predict", json=invoer)
+    assert fout({"vraag": " ", "taal": "en"}).json()["fout"] == EN["leeg"]
+    assert fout({"vraag": "a" * 501, "taal": "en"}).json()["fout"] == EN["te_lang"]
+    assert fout({"vraag": "Wie wordt de volgende president?", "taal": "en"}).json()["antwoord"] == EN["onbekend"]
+
+
+def test_onbekende_taal_wordt_geweigerd():
+    r = client.post("/predict", json={"vraag": "Hallo", "taal": "fr"})
+    assert (r.status_code, r.json()["code"]) == (422, "formaat")

@@ -97,7 +97,7 @@ def health():
 @app.post("/predict", response_model=Antwoord)
 def predict(invoer: Vraag):
     try:
-        return bot.beantwoord(invoer.vraag)
+        return bot.beantwoord(invoer.vraag, taal=invoer.taal)
     except FileNotFoundError as fout:
         raise ModelNietBeschikbaar(str(fout)) from fout
 

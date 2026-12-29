@@ -8,10 +8,11 @@ from app.bot import controleer
 
 class Vraag(BaseModel):
     vraag: str
+    taal: Literal["nl", "en"] | None = None  # gewenste taal van het antwoord; leeg = de taal van de vraag
 
     @model_validator(mode="after")
     def geldig(self):
-        if fout := controleer(self.vraag):
+        if fout := controleer(self.vraag, self.taal):
             raise ValueError(fout)
         self.vraag = self.vraag.strip()
         return self

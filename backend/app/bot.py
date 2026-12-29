@@ -46,15 +46,19 @@ def kies_uitkomst(intent: str, confidence: float, off_topic: float, drempel: flo
     return intent
 
 
-def beantwoord(vraag: str, drempel: float | None = None) -> dict:
-    """Classificeert een geldige vraag en kiest het antwoord in de taal van de vraag, of verwijst door."""
+def beantwoord(vraag: str, drempel: float | None = None, taal: str | None = None) -> dict:
+    """Classificeert een geldige vraag en kiest het antwoord, of verwijst door.
+
+    taal is de taal die de bezoeker op de website koos. Zonder keuze antwoordt de bot in de taal van de vraag.
+    De taal bepaalt alleen de tekst van het antwoord, nooit de intent.
+    """
     vraag = vraag.strip()
     drempel = lees_drempel() if drempel is None else drempel
     kansen = voorspel(vraag)
     intent, confidence = next(iter(kansen.items()))
     off_topic = kans_off_topic(vraag)
     uitkomst = kies_uitkomst(intent, confidence, off_topic, drempel)
-    taal = kies_taal(vraag)
+    taal = taal or kies_taal(vraag)
     return {
         "antwoord": kies_antwoord(uitkomst, taal),
         "taal": taal,
@@ -69,12 +73,12 @@ def beantwoord(vraag: str, drempel: float | None = None) -> dict:
     }
 
 
-def controleer(vraag) -> str | None:
+def controleer(vraag, taal: str | None = None) -> str | None:
     """Geeft een foutmelding voor ongeldige invoer, anders None."""
     if not isinstance(vraag, str) or not vraag.strip():
-        return ANTWOORDEN[STANDAARD_TAAL]["leeg"]  # zonder tekst is er geen taal te herkennen
+        return ANTWOORDEN[taal or STANDAARD_TAAL]["leeg"]  # zonder tekst is er geen taal te herkennen
     if len(vraag) > MAX_LENGTE:
-        return ANTWOORDEN[kies_taal(vraag[:MAX_LENGTE])]["te_lang"]
+        return ANTWOORDEN[taal or kies_taal(vraag[:MAX_LENGTE])]["te_lang"]
     return None
 
 

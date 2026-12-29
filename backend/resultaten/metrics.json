@@ -2131,6 +2131,9 @@
   },
   "succescriteria": [
     {
+      "sleutel": "accuracy",
+      "goed": 39,
+      "aantal": 42,
       "naam": "Accuracy op de vijf waterintents",
       "taal": "nl",
       "waarde": 0.9285714285714286,
@@ -2139,6 +2142,9 @@
       "toelichting": "39 van 42 testvragen goed"
     },
     {
+      "sleutel": "storing",
+      "goed": 8,
+      "aantal": 8,
       "naam": "Recall van storing op de testset",
       "taal": "nl",
       "waarde": 1.0,
@@ -2147,6 +2153,11 @@
       "toelichting": "8 van 8 storingsvragen herkend"
     },
     {
+      "sleutel": "buiten",
+      "goed": 5,
+      "aantal": 5,
+      "goed_alle": 21,
+      "aantal_alle": 22,
       "naam": "Vragen buiten het onderwerp niet beantwoord",
       "taal": "nl",
       "waarde": 1.0,
@@ -2155,6 +2166,9 @@
       "toelichting": "5 van de eerste 5 vragen; 21 van alle 22"
     },
     {
+      "sleutel": "accuracy",
+      "goed": 45,
+      "aantal": 50,
       "naam": "Accuracy op de vijf waterintents",
       "taal": "en",
       "waarde": 0.9,
@@ -2163,6 +2177,9 @@
       "toelichting": "45 van 50 testvragen goed"
     },
     {
+      "sleutel": "storing",
+      "goed": 9,
+      "aantal": 10,
       "naam": "Recall van storing op de testset",
       "taal": "en",
       "waarde": 0.9,
@@ -2171,6 +2188,11 @@
       "toelichting": "9 van 10 storingsvragen herkend"
     },
     {
+      "sleutel": "buiten",
+      "goed": 4,
+      "aantal": 5,
+      "goed_alle": 20,
+      "aantal_alle": 22,
       "naam": "Vragen buiten het onderwerp niet beantwoord",
       "taal": "en",
       "waarde": 0.8,
