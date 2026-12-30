@@ -95,24 +95,24 @@ function Diensten() {
           const { icoon: Icoon, url } = DIENSTEN[i]!
           return (
           <Verschijn key={url} wacht={i * 0.07} className={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
-            <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl bg-zacht p-7 transition duration-500 hover:-translate-y-1.5 hover:text-white hover:shadow-water">
-              {/* Bij hover stijgt het water in de kaart. */}
-              <div aria-hidden className="absolute inset-x-0 -bottom-8 -z-10 h-[calc(100%+4rem)] translate-y-full bg-linear-to-t from-swm-800 to-swm-600 transition duration-700 ease-out group-hover:translate-y-0">
-                <Golf className="absolute -top-6 h-7 w-[200%] animate-golf fill-swm-600" />
+            <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl bg-swm-600 p-7 text-white transition duration-500 hover:-translate-y-1.5 hover:shadow-water">
+              {/* De kaart is standaard blauw. Bij hover (of toetsenbordfocus) stijgt er donkerder water met een golf in. */}
+              <div aria-hidden className="absolute inset-x-0 -bottom-8 -z-10 h-[calc(100%+4rem)] translate-y-full bg-linear-to-t from-swm-800 to-swm-700 transition duration-700 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0">
+                <Golf className="absolute -top-6 h-7 w-[200%] animate-golf fill-swm-700" />
               </div>
               <span className="grid size-14 place-items-center rounded-full bg-kaart text-accent shadow-sm"><Icoon size={26} strokeWidth={1.9} aria-hidden /></span>
               <h3 className="mt-6 text-xl font-bold">{titel}</h3>
-              <p className="mt-2 mb-6 leading-relaxed text-inkt-zacht transition group-hover:text-swm-50">{tekst}</p>
+              <p className="mt-2 mb-6 leading-relaxed text-swm-50">{tekst}</p>
               <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
                 <button
                   type="button"
                   disabled={bezig}
                   onClick={() => { zetDockOpen(true); stuur(vraag) }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-swm-600 px-5 text-sm font-bold text-white transition group-hover:bg-white group-hover:text-swm-700"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-swm-700 transition hover:bg-swm-50"
                 >
                   <MessageCircle size={16} aria-hidden /> {t('home.diensten.vraag')}<span className="sr-only"> {t('home.diensten.vraagOver', { titel })}</span>
                 </button>
-                <a href={url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-accent underline-offset-4 transition group-hover:text-white hover:underline">
+                <a href={url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-white underline-offset-4 transition hover:underline">
                   {t('home.diensten.naar')} <ExternalLink size={14} aria-hidden /><span className="sr-only"> {t('home.diensten.naarVoor', { titel })}</span>
                 </a>
               </div>
